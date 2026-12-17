@@ -1,0 +1,151 @@
+name: iType
+options:
+  bundleIdPrefix: com.iType.app
+  deploymentTarget:
+    macOS: "14.0"
+  xcodeVersion: "16.0"
+
+targets:
+  iType:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources/iType
+        excludes:
+          - Resources/**
+          - UI/SettingsWindowController.swift
+          - UI/OnboardingWindowController.swift
+      - path: Sources/iType/Resources
+        type: group
+    settings:
+      base:
+        PRODUCT_NAME: iType
+        PRODUCT_BUNDLE_IDENTIFIER: com.iType.app.inputmethod.iType
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_FILE: Sources/iType/Info.plist
+        SWIFT_VERSION: "5.9"
+        SWIFT_OBJC_BRIDGING_HEADER: Sources/iType/Bridging-Header.h
+        HEADER_SEARCH_PATHS:
+          - "$(PROJECT_DIR)/Vendor/librime/dist/include"
+          - "$(PROJECT_DIR)/Vendor/opus/include"
+        LIBRARY_SEARCH_PATHS:
+          - "$(PROJECT_DIR)/Vendor/librime/dist/lib"
+          - "$(PROJECT_DIR)/Vendor/opus/lib"
+        OTHER_LDFLAGS:
+          - "-lrime"
+          - "-lopus"
+        LD_RUNPATH_SEARCH_PATHS:
+          - "$(inherited)"
+          - "@executable_path/../Frameworks"
+        ENABLE_DEBUG_DYLIB: NO
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGN_STYLE: Manual
+        ENABLE_HARDENED_RUNTIME: NO
+        COMBINE_HIDPI_IMAGES: YES
+    postBuildScripts:
+      - name: Embed librime, plugins, and SharedSupport
+        basedOnDependencyAnalysis: false
+        script: |
+          set -e
+          FRAMEWORKS_DIR="${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}"
+          RESOURCES_DIR="${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}"
+          mkdir -p "${FRAMEWORKS_DIR}/rime-plugins" "${RESOURCES_DIR}"
+
+          cp -f "${PROJECT_DIR}/Vendor/librime/dist/lib/librime.1.17.0.dylib" "${FRAMEWORKS_DIR}/librime.1.dylib"
+          codesign --force --sign - "${FRAMEWORKS_DIR}/librime.1.dylib"
+
+          if [ -d "${PROJECT_DIR}/Vendor/librime/dist/lib/rime-plugins" ]; then
+            for plugin in "${PROJECT_DIR}/Vendor/librime/dist/lib/rime-plugins"/*.dylib; do
+              [ -f "${plugin}" ] || continue
+              dest="${FRAMEWORKS_DIR}/rime-plugins/$(basename "${plugin}")"
+              cp -f "${plugin}" "${dest}"
+              codesign --force --sign - "${dest}"
+            done
+          fi
+
+          if [ -d "${PROJECT_DIR}/Resources/SharedSupport" ]; then
+            rm -rf "${RESOURCES_DIR}/SharedSupport"
+            mkdir -p "${RESOURCES_DIR}/SharedSupport"
+            rsync -a --exclude='.git' --exclude='.github' --exclude='.DS_Store' \
+              "${PROJECT_DIR}/Resources/SharedSupport/" "${RESOURCES_DIR}/SharedSupport/"
+          fi
+
+          if [ -d "${PROJECT_DIR}/Resources/Dictionaries" ]; then
+            rm -rf "${RESOURCES_DIR}/Dictionaries"
+            mkdir -p "${RESOURCES_DIR}/Dictionaries"
+            rsync -a --exclude='.git' --exclude='.github' --exclude='.DS_Store' \
+              "${PROJECT_DIR}/Resources/Dictionaries/" "${RESOURCES_DIR}/Dictionaries/"
+          fi
+
+          if [ -d "${PROJECT_DIR}/Resources/SidebarIcons" ]; then
+            rm -rf "${RESOURCES_DIR}/SidebarIcons"
+            mkdir -p "${RESOURCES_DIR}/SidebarIcons"
+            cp -f "${PROJECT_DIR}/Resources/SidebarIcons/"*.png "${RESOURCES_DIR}/SidebarIcons/"
+          fi
+
+  iTypeSettings:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources/iTypeSettings
+        excludes:
+          - Info.plist
+      - path: Sources/iType/UI/SettingsWindowController.swift
+      - path: Sources/iType/UI/OnboardingWindowController.swift
+      - path: Sources/iType/UI/HugeIcons.swift
+      - path: Sources/iType/App/InputSettings.swift
+      - path: Sources/iType/App/GrammarModelManager.swift
+      - path: Sources/iType/App/UpdateManager.swift
+      - path: Sources/iType/App/LocalCodeSignManager.swift
+      - path: Sources/iType/App/ClipboardManager.swift
+      - path: Sources/iType/App/SettingsHelperLauncher.swift
+      - path: Sources/iType/Rime/LatencyProbe.swift
+      - path: Sources/iType/Rime/UserRankingEngine.swift
+      - path: Sources/iType/Rime/LocalNeuralReranker.swift
+      - path: Sources/iType/Rime/CandidatePipeline.swift
+      - path: Sources/iType/Voice/VoiceASREngine.swift
+      - path: Sources/iType/Voice/VoiceUtilitySupport.swift
+      - path: Sources/iType/Resources
+        type: group
+    settings:
+      base:
+        PRODUCT_NAME: iTypeSettings
+        PRODUCT_BUNDLE_IDENTIFIER: com.iType.app.inputmethod.iType.Settings
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_FILE: Sources/iTypeSettings/Info.plist
+        SWIFT_VERSION: "5.9"
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "ITYPE_SETTINGS_HELPER"
+        ENABLE_DEBUG_DYLIB: NO
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGN_STYLE: Manual
+        ENABLE_HARDENED_RUNTIME: NO
+        COMBINE_HIDPI_IMAGES: YES
+    postBuildScripts:
+      - name: Embed SidebarIcons for Settings Helper
+        basedOnDependencyAnalysis: false
+        script: |
+          set -e
+          RESOURCES_DIR="${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}"
+          if [ -d "${PROJECT_DIR}/Resources/SidebarIcons" ]; then
+            rm -rf "${RESOURCES_DIR}/SidebarIcons"
+            mkdir -p "${RESOURCES_DIR}/SidebarIcons"
+            cp -f "${PROJECT_DIR}/Resources/SidebarIcons/"*.png "${RESOURCES_DIR}/SidebarIcons/"
+          fi
+
+  iTypeInstaller:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources/iTypeInstaller
+      - path: Sources/iType/Resources/Assets.xcassets
+    settings:
+      base:
+        PRODUCT_NAME: iTypeInstaller
+        PRODUCT_BUNDLE_IDENTIFIER: com.iType.app.Installer
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_FILE: Sources/iTypeInstaller/Info.plist
+        SWIFT_VERSION: "5.9"
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGN_STYLE: Manual
+        ENABLE_HARDENED_RUNTIME: NO
+        COMBINE_HIDPI_IMAGES: YES

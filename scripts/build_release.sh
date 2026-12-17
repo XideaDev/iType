@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT_DIR"
+
+VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' Sources/iType/Info.plist)"
+APP_PATH="/Library/Input Methods/iType.app"
+OUT_DIR="$ROOT_DIR/build/release"
+mkdir -p "$OUT_DIR"
+
+echo "==> Building & installing iType v${VERSION}..."
+./scripts/install.sh
+
+ZIP_PATH="$OUT_DIR/iType-v${VERSION}-macos-arm64.zip"
+PKG_PATH="$OUT_DIR/iType-v${VERSION}.pkg"
+
+echo "==> Creating ZIP archive: $ZIP_PATH"
+rm -f "$ZIP_PATH"
+ditto -c -k --sequesterRsrc --keepParent "$APP_PATH" "$ZIP_PATH"
+
+echo "==> Creating PKG installer: $PKG_PATH"
+STAGE_DIR="$(mktemp -d /tmp/itype-pkg.XXXXXX)"
+trap 'rm -rf "$STAGE_DIR"' EXIT
+
+mkdir -p "$STAGE_DIR/root/Library/Input Methods" "$STAGE_DIR/scripts"
+ditto "$APP_PATH" "$STAGE_DIR/root/Library/Input Methods/iType.app"
+
+cat > "$STAGE_DIR/scripts/postinstall" <<'EOF'
+#!/bin/sh
+APP="/Library/Input Methods/iType.app"
+xattr -dr com.apple.quarantine "$APP" 2>/dev/null || true
+
+# Register with LaunchServices
+/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f -R -trusted "$APP" 2>/dev/null || true
+
+# Restart any previous instance so macOS loads the new version
+killall iType 2>/dev/null || true
+
+# Register & enable the input source as the console user using iType's own binary (no Xcode/Swift CLT required)
+CONSOLE_USER="$(stat -f%Su /dev/console 2>/dev/null || true)"
+if [ -n "$CONSOLE_USER" ] && [ "$CONSOLE_USER" != "root" ]; then
+  su - "$CONSOLE_USER" -c "\"$APP/Contents/MacOS/iType\" --register-input-source >/dev/null 2>&1 || true" &
+fi
+exit 0
+EOF
+chmod +x "$STAGE_DIR/scripts/postinstall"
+
+pkgbuild \
+  --root "$STAGE_DIR/root" \
+  --scripts "$STAGE_DIR/scripts" \
+  --identifier "com.iType.app.pkg" \
+  --version "$VERSION" \
+  --install-location "/" \
+  "$PKG_PATH"
+
+echo "==> Release artifacts ready:"
+ls -lh "$ZIP_PATH" "$PKG_PATH"
