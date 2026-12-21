@@ -146,7 +146,7 @@ extension Notification.Name {
     static let iTypeSelectSettingsSection = Notification.Name("com.iType.app.selectSettingsSection")
 }
 
-// MARK: - Monochrome Tahoe Design Tokens & Primitives
+// MARK: - Neutral Editorial Design Tokens & Primitives
 
 private struct TahoePalette {
     let isDark: Bool
@@ -156,59 +156,112 @@ private struct TahoePalette {
     }
 
     var windowBg: Color {
-        isDark ? Color(red: 0.094, green: 0.094, blue: 0.106) : Color(red: 0.973, green: 0.973, blue: 0.980)
+        isDark ? Color(red: 0.067, green: 0.067, blue: 0.075) : Color(red: 0.965, green: 0.965, blue: 0.973)
     }
 
     var sidebarBg: Color {
-        isDark ? Color(red: 0.075, green: 0.075, blue: 0.086) : Color(red: 0.949, green: 0.949, blue: 0.961)
+        isDark ? Color(red: 0.051, green: 0.051, blue: 0.059) : Color(red: 0.953, green: 0.953, blue: 0.961)
     }
 
     var cardBg: Color {
-        isDark ? Color(red: 0.129, green: 0.129, blue: 0.145) : Color.white
+        isDark ? Color(red: 0.094, green: 0.094, blue: 0.106) : Color.white
     }
 
+    /// Elevated crisp surface for active sidebar pills, active segmented pills, and selected tiles.
+    var elevatedSurface: Color {
+        isDark ? Color(red: 0.141, green: 0.141, blue: 0.157) : Color.white
+    }
+
+    /// Soft neutral track / recessed well (segmented control track, input field well, keycaps).
     var subtleBg: Color {
-        isDark ? Color(red: 0.098, green: 0.098, blue: 0.114) : Color(red: 0.957, green: 0.957, blue: 0.965)
+        isDark ? Color(red: 0.114, green: 0.114, blue: 0.129) : Color(red: 0.945, green: 0.945, blue: 0.953)
+    }
+
+    /// Whisper-light neutral tile / badge fill that sits cleanly on pure white cards.
+    var chipBg: Color {
+        isDark ? Color(red: 0.122, green: 0.122, blue: 0.137) : Color(red: 0.969, green: 0.969, blue: 0.976)
+    }
+
+    /// Clean crisp neutral button / dropdown surface.
+    var buttonBg: Color {
+        isDark ? Color(red: 0.125, green: 0.125, blue: 0.141) : Color.white
     }
 
     var hoverBg: Color {
-        isDark ? Color.white.opacity(0.06) : Color.black.opacity(0.045)
+        isDark ? Color.white.opacity(0.05) : Color.black.opacity(0.038)
     }
 
+    var pressedBg: Color {
+        isDark ? Color(red: 0.165, green: 0.165, blue: 0.184) : Color(red: 0.945, green: 0.945, blue: 0.953)
+    }
+
+    /// Restrained charcoal emphasis strictly for primary CTAs and tiny focal tags.
     var activeBg: Color {
-        isDark ? Color(red: 0.957, green: 0.957, blue: 0.961) : Color(red: 0.094, green: 0.094, blue: 0.106)
+        isDark ? Color(red: 0.957, green: 0.957, blue: 0.961) : Color(red: 0.110, green: 0.110, blue: 0.122)
     }
 
     var activeInk: Color {
-        isDark ? Color(red: 0.094, green: 0.094, blue: 0.106) : Color(red: 0.980, green: 0.980, blue: 0.980)
+        isDark ? Color(red: 0.078, green: 0.078, blue: 0.086) : Color(red: 0.980, green: 0.980, blue: 0.984)
+    }
+
+    var toggleOnBg: Color {
+        isDark ? Color(red: 0.831, green: 0.831, blue: 0.847) : Color(red: 0.212, green: 0.212, blue: 0.231)
+    }
+
+    var toggleOffBg: Color {
+        isDark ? Color(red: 0.188, green: 0.188, blue: 0.212) : Color(red: 0.871, green: 0.871, blue: 0.890)
+    }
+
+    var toggleThumbOn: Color {
+        isDark ? Color(red: 0.078, green: 0.078, blue: 0.086) : Color.white
+    }
+
+    var toggleThumbOff: Color {
+        isDark ? Color(red: 0.631, green: 0.631, blue: 0.667) : Color.white
     }
 
     var inkPrimary: Color {
-        isDark ? Color(red: 0.957, green: 0.957, blue: 0.961) : Color(red: 0.094, green: 0.094, blue: 0.106)
+        isDark ? Color(red: 0.957, green: 0.957, blue: 0.961) : Color(red: 0.078, green: 0.078, blue: 0.086)
     }
 
     var inkSecondary: Color {
-        isDark ? Color(red: 0.631, green: 0.631, blue: 0.667) : Color(red: 0.322, green: 0.322, blue: 0.357)
+        isDark ? Color(red: 0.631, green: 0.631, blue: 0.667) : Color(red: 0.361, green: 0.361, blue: 0.384)
     }
 
     var inkMuted: Color {
-        Color(red: 0.443, green: 0.443, blue: 0.478)
+        isDark ? Color(red: 0.443, green: 0.443, blue: 0.478) : Color(red: 0.541, green: 0.541, blue: 0.569)
     }
 
     var borderHairline: Color {
-        isDark ? Color.white.opacity(0.09) : Color(red: 0.094, green: 0.094, blue: 0.106).opacity(0.09)
+        isDark ? Color.white.opacity(0.085) : Color(red: 0.902, green: 0.902, blue: 0.914)
+    }
+
+    var borderDivider: Color {
+        isDark ? Color.white.opacity(0.055) : Color(red: 0.937, green: 0.937, blue: 0.949)
     }
 
     var borderStrong: Color {
-        isDark ? Color.white.opacity(0.18) : Color(red: 0.094, green: 0.094, blue: 0.106).opacity(0.18)
+        isDark ? Color.white.opacity(0.16) : Color(red: 0.831, green: 0.831, blue: 0.847)
+    }
+
+    var borderSelected: Color {
+        isDark ? Color(red: 0.894, green: 0.894, blue: 0.906) : Color(red: 0.094, green: 0.094, blue: 0.106)
+    }
+
+    var cardShadow: Color {
+        isDark ? Color.black.opacity(0.24) : Color.black.opacity(0.028)
+    }
+
+    var pillShadow: Color {
+        isDark ? Color.black.opacity(0.32) : Color.black.opacity(0.055)
     }
 
     var okInk: Color {
-        isDark ? Color(red: 0.290, green: 0.871, blue: 0.502) : Color(red: 0.082, green: 0.502, blue: 0.239)
+        isDark ? Color(red: 0.290, green: 0.871, blue: 0.502) : Color(red: 0.086, green: 0.639, blue: 0.290)
     }
 
     var warnInk: Color {
-        isDark ? Color(red: 0.984, green: 0.749, blue: 0.141) : Color(red: 0.706, green: 0.325, blue: 0.035)
+        isDark ? Color(red: 0.984, green: 0.749, blue: 0.141) : Color(red: 0.851, green: 0.467, blue: 0.024)
     }
 
     var errInk: Color {
@@ -222,22 +275,21 @@ private struct MonochromeToggleStyle: ToggleStyle {
 
     func makeBody(configuration: Configuration) -> some View {
         let p = TahoePalette(colorScheme: colorScheme)
-        HStack(spacing: 12) {
+        HStack(spacing: 8) {
             configuration.label
-            Spacer(minLength: 8)
             Button {
-                withAnimation(.spring(response: 0.22, dampingFraction: 0.85)) {
+                withAnimation(.spring(response: 0.22, dampingFraction: 0.86)) {
                     configuration.isOn.toggle()
                 }
             } label: {
                 ZStack(alignment: configuration.isOn ? .trailing : .leading) {
                     Capsule(style: .continuous)
-                        .fill(configuration.isOn ? p.activeBg : p.borderStrong)
-                        .frame(width: 40, height: 22)
+                        .fill(configuration.isOn ? p.toggleOnBg : p.toggleOffBg)
+                        .frame(width: 36, height: 20)
                     Circle()
-                        .fill(configuration.isOn ? p.activeInk : Color.white)
-                        .frame(width: 18, height: 18)
-                        .shadow(color: Color.black.opacity(0.20), radius: 1.5, y: 1)
+                        .fill(configuration.isOn ? p.toggleThumbOn : p.toggleThumbOff)
+                        .frame(width: 16, height: 16)
+                        .shadow(color: Color.black.opacity(0.16), radius: 1.5, y: 0.8)
                         .padding(2)
                 }
                 .contentShape(Rectangle())
@@ -245,6 +297,7 @@ private struct MonochromeToggleStyle: ToggleStyle {
             .buttonStyle(.plain)
             .opacity(isEnabled ? 1.0 : 0.45)
         }
+        .fixedSize(horizontal: true, vertical: false)
     }
 }
 
@@ -258,14 +311,17 @@ private struct MonochromePrimaryButtonStyle: ButtonStyle {
         let p = TahoePalette(colorScheme: colorScheme)
         configuration.label
             .font(.system(size: compact ? 11.5 : 12, weight: .semibold))
+            .lineLimit(1)
+            .fixedSize(horizontal: true, vertical: false)
             .foregroundStyle(p.activeInk)
             .padding(.horizontal, compact ? 10 : 13)
             .frame(height: compact ? 26 : 30)
             .background(
                 RoundedRectangle(cornerRadius: compact ? 7 : 8, style: .continuous)
                     .fill(p.activeBg)
+                    .shadow(color: p.pillShadow, radius: 2, y: 1)
             )
-            .opacity((isEnabled ? 1.0 : 0.45) * (configuration.isPressed ? 0.82 : 1.0))
+            .opacity((isEnabled ? 1.0 : 0.45) * (configuration.isPressed ? 0.84 : 1.0))
     }
 }
 
@@ -279,16 +335,19 @@ private struct MonochromeSecondaryButtonStyle: ButtonStyle {
         let p = TahoePalette(colorScheme: colorScheme)
         configuration.label
             .font(.system(size: compact ? 11.5 : 12, weight: .medium))
+            .lineLimit(1)
+            .fixedSize(horizontal: true, vertical: false)
             .foregroundStyle(p.inkPrimary)
-            .padding(.horizontal, compact ? 9 : 11)
-            .frame(height: compact ? 25 : 28)
+            .padding(.horizontal, compact ? 10 : 12)
+            .frame(height: compact ? 26 : 29)
             .background(
-                RoundedRectangle(cornerRadius: 7, style: .continuous)
-                    .fill(configuration.isPressed ? p.hoverBg : p.subtleBg)
+                RoundedRectangle(cornerRadius: 7.5, style: .continuous)
+                    .fill(configuration.isPressed ? p.pressedBg : p.buttonBg)
                     .overlay(
-                        RoundedRectangle(cornerRadius: 7, style: .continuous)
+                        RoundedRectangle(cornerRadius: 7.5, style: .continuous)
                             .strokeBorder(p.borderHairline, lineWidth: 0.9)
                     )
+                    .shadow(color: p.cardShadow, radius: 1.5, y: 0.8)
             )
             .opacity(isEnabled ? 1.0 : 0.45)
     }
@@ -304,16 +363,19 @@ private struct MonochromeDestructiveButtonStyle: ButtonStyle {
         let p = TahoePalette(colorScheme: colorScheme)
         configuration.label
             .font(.system(size: compact ? 11.5 : 12, weight: .medium))
+            .lineLimit(1)
+            .fixedSize(horizontal: true, vertical: false)
             .foregroundStyle(p.errInk)
-            .padding(.horizontal, compact ? 9 : 11)
-            .frame(height: compact ? 25 : 28)
+            .padding(.horizontal, compact ? 10 : 12)
+            .frame(height: compact ? 26 : 29)
             .background(
-                RoundedRectangle(cornerRadius: 7, style: .continuous)
-                    .fill(p.errInk.opacity(configuration.isPressed ? 0.16 : 0.10))
+                RoundedRectangle(cornerRadius: 7.5, style: .continuous)
+                    .fill(configuration.isPressed ? p.errInk.opacity(0.08) : p.buttonBg)
                     .overlay(
-                        RoundedRectangle(cornerRadius: 7, style: .continuous)
-                            .strokeBorder(p.errInk.opacity(0.24), lineWidth: 0.9)
+                        RoundedRectangle(cornerRadius: 7.5, style: .continuous)
+                            .strokeBorder(configuration.isPressed ? p.errInk.opacity(0.32) : p.borderHairline, lineWidth: 0.9)
                     )
+                    .shadow(color: p.cardShadow, radius: 1.5, y: 0.8)
             )
             .opacity(isEnabled ? 1.0 : 0.45)
     }
@@ -334,35 +396,222 @@ private struct MonochromeTagPill: View {
 
     var body: some View {
         let p = TahoePalette(colorScheme: colorScheme)
-        let fg: Color = {
+        let dotColor: Color? = {
             switch tone {
-            case .neutral: return p.inkSecondary
+            case .neutral: return nil
             case .ok: return p.okInk
             case .warn: return p.warnInk
             case .err: return p.errInk
             }
         }()
-        let bg: Color = {
-            switch tone {
-            case .neutral: return p.subtleBg
-            case .ok: return p.okInk.opacity(0.11)
-            case .warn: return p.warnInk.opacity(0.12)
-            case .err: return p.errInk.opacity(0.12)
+        HStack(spacing: 5) {
+            if let dotColor {
+                Circle()
+                    .fill(dotColor)
+                    .frame(width: 5.5, height: 5.5)
             }
-        }()
-        Text(text)
-            .font(.system(size: 10.5, weight: .semibold))
-            .foregroundStyle(fg)
-            .padding(.horizontal, 7)
-            .padding(.vertical, 2.5)
-            .background(
-                Capsule(style: .continuous)
-                    .fill(bg)
-                    .overlay(
-                        Capsule(style: .continuous)
-                            .strokeBorder(tone == .neutral ? p.borderHairline : Color.clear, lineWidth: 0.8)
-                    )
+            Text(text)
+                .font(.system(size: 11, weight: .medium))
+                .foregroundStyle(tone == .neutral ? p.inkSecondary : p.inkPrimary)
+        }
+        .padding(.horizontal, 8)
+        .padding(.vertical, 3)
+        .background(
+            Capsule(style: .continuous)
+                .fill(p.chipBg)
+                .overlay(
+                    Capsule(style: .continuous)
+                        .strokeBorder(p.borderHairline, lineWidth: 0.8)
+                )
+        )
+    }
+}
+
+private struct NeutralMenuOption: Identifiable, Hashable {
+    let id: String
+    let label: String
+}
+
+private final class NeutralMenuAnchorNSView: NSView {
+    private var selectionHandler: ((String) -> Void)?
+
+    func presentMenu(
+        options: [NeutralMenuOption],
+        selectedID: String,
+        showDividerAfterFirst: Bool,
+        onSelect: @escaping (String) -> Void
+    ) {
+        selectionHandler = onSelect
+        let menu = NSMenu()
+        menu.autoenablesItems = false
+        for (idx, opt) in options.enumerated() {
+            let item = NSMenuItem(title: opt.label, action: #selector(handleSelect(_:)), keyEquivalent: "")
+            item.target = self
+            item.representedObject = opt.id
+            item.state = (opt.id == selectedID) ? .on : .off
+            menu.addItem(item)
+            if showDividerAfterFirst && idx == 0 && options.count > 1 {
+                menu.addItem(.separator())
+            }
+        }
+        let origin = NSPoint(x: 0, y: bounds.height + 4)
+        menu.popUp(positioning: nil, at: origin, in: self)
+    }
+
+    @objc private func handleSelect(_ sender: NSMenuItem) {
+        if let id = sender.representedObject as? String {
+            selectionHandler?(id)
+        }
+    }
+
+    override var isFlipped: Bool { true }
+}
+
+private struct NeutralMenuAnchorRepresentable: NSViewRepresentable {
+    @Binding var anchorView: NeutralMenuAnchorNSView?
+
+    func makeNSView(context: Context) -> NeutralMenuAnchorNSView {
+        let v = NeutralMenuAnchorNSView()
+        DispatchQueue.main.async { anchorView = v }
+        return v
+    }
+
+    func updateNSView(_ nsView: NeutralMenuAnchorNSView, context: Context) {
+        if anchorView !== nsView {
+            DispatchQueue.main.async { anchorView = nsView }
+        }
+    }
+}
+
+private struct NeutralMenuPicker: View {
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.isEnabled) private var isEnabled
+
+    let selectedLabel: String
+    let options: [NeutralMenuOption]
+    let selectedID: String
+    var showDividerAfterFirst: Bool = false
+    let onSelect: (String) -> Void
+
+    @State private var anchorView: NeutralMenuAnchorNSView?
+    @State private var isHovered = false
+
+    var body: some View {
+        let p = TahoePalette(colorScheme: colorScheme)
+        Button {
+            anchorView?.presentMenu(
+                options: options,
+                selectedID: selectedID,
+                showDividerAfterFirst: showDividerAfterFirst,
+                onSelect: onSelect
             )
+        } label: {
+            HStack(spacing: 6) {
+                Text(selectedLabel)
+                    .font(.system(size: 12, weight: .medium))
+                    .foregroundStyle(p.inkPrimary)
+                    .lineLimit(1)
+                HugeIconView(icon: .arrowDown01, size: 11.5)
+                    .foregroundStyle(p.inkMuted)
+            }
+            .padding(.horizontal, 10)
+            .frame(height: 27)
+            .background(
+                RoundedRectangle(cornerRadius: 7.5, style: .continuous)
+                    .fill(isHovered ? p.chipBg : p.buttonBg)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 7.5, style: .continuous)
+                            .strokeBorder(isHovered ? p.borderStrong : p.borderHairline, lineWidth: 0.9)
+                    )
+                    .shadow(color: p.cardShadow, radius: 1.5, y: 0.8)
+            )
+            .background(NeutralMenuAnchorRepresentable(anchorView: $anchorView))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .fixedSize(horizontal: true, vertical: false)
+        .opacity(isEnabled ? 1.0 : 0.45)
+        .onHover { inside in isHovered = inside }
+    }
+}
+
+private struct NeutralSlider: View {
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.isEnabled) private var isEnabled
+
+    @Binding var value: Double
+    let range: ClosedRange<Double>
+    var step: Double? = nil
+
+    var body: some View {
+        let p = TahoePalette(colorScheme: colorScheme)
+        let span = max(0.0001, range.upperBound - range.lowerBound)
+        let fraction = min(1.0, max(0.0, (value - range.lowerBound) / span))
+
+        GeometryReader { geo in
+            let thumbSize: CGFloat = 14
+            let trackWidth = max(1, geo.size.width - thumbSize)
+            let thumbX = trackWidth * CGFloat(fraction)
+
+            ZStack(alignment: .leading) {
+                Capsule(style: .continuous)
+                    .fill(p.toggleOffBg)
+                    .frame(height: 3.5)
+                    .padding(.horizontal, thumbSize * 0.5)
+
+                Capsule(style: .continuous)
+                    .fill(p.toggleOnBg)
+                    .frame(width: max(4, thumbX + thumbSize * 0.5), height: 3.5)
+                    .padding(.leading, thumbSize * 0.5)
+
+                Circle()
+                    .fill(Color.white)
+                    .overlay(
+                        Circle()
+                            .strokeBorder(p.borderStrong, lineWidth: 0.9)
+                    )
+                    .shadow(color: Color.black.opacity(0.14), radius: 2, y: 1)
+                    .frame(width: thumbSize, height: thumbSize)
+                    .offset(x: thumbX)
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .contentShape(Rectangle())
+            .gesture(
+                DragGesture(minimumDistance: 0)
+                    .onChanged { gesture in
+                        guard isEnabled else { return }
+                        let rawX = min(max(0, gesture.location.x - thumbSize * 0.5), trackWidth)
+                        let pct = Double(rawX / trackWidth)
+                        var next = range.lowerBound + pct * span
+                        if let step, step > 0 {
+                            next = (next / step).rounded() * step
+                        }
+                        value = min(range.upperBound, max(range.lowerBound, next))
+                    }
+            )
+        }
+        .frame(height: 20)
+        .opacity(isEnabled ? 1.0 : 0.45)
+    }
+}
+
+private struct NeutralLinearProgressBar: View {
+    @Environment(\.colorScheme) private var colorScheme
+    let value: Double
+
+    var body: some View {
+        let p = TahoePalette(colorScheme: colorScheme)
+        let clamped = min(1.0, max(0.0, value))
+        GeometryReader { geo in
+            ZStack(alignment: .leading) {
+                Capsule(style: .continuous)
+                    .fill(p.subtleBg)
+                Capsule(style: .continuous)
+                    .fill(p.toggleOnBg)
+                    .frame(width: max(4, geo.size.width * CGFloat(clamped)))
+            }
+        }
+        .frame(height: 4)
     }
 }
 
@@ -381,12 +630,13 @@ private struct TahoeCardHeader<Trailing: View>: View {
         let p = TahoePalette(colorScheme: colorScheme)
         HStack(alignment: .center) {
             Text(title)
-                .font(.system(size: 12, weight: .semibold))
+                .font(.system(size: 12, weight: .medium))
                 .foregroundStyle(p.inkMuted)
             Spacer(minLength: 8)
             trailing
         }
-        .padding(.bottom, 6)
+        .padding(.horizontal, 2)
+        .padding(.bottom, 7)
     }
 }
 
@@ -412,6 +662,7 @@ private struct TahoeCard<Content: View>: View {
                 .strokeBorder(p.borderHairline, lineWidth: 0.9)
         )
         .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .shadow(color: p.cardShadow, radius: 4, y: 1.5)
     }
 }
 
@@ -465,17 +716,17 @@ private struct TahoeRow<Accessory: View>: View {
                 accessory
             }
             .padding(.horizontal, 16)
-            .padding(.vertical, 12)
-            .background(isSearchHighlighted ? p.subtleBg : Color.clear)
+            .padding(.vertical, 12.5)
+            .background(isSearchHighlighted ? p.chipBg : Color.clear)
             .overlay(
                 RoundedRectangle(cornerRadius: 8, style: .continuous)
-                    .strokeBorder(isSearchHighlighted ? p.inkPrimary : Color.clear, lineWidth: 1.4)
-                    .padding(2)
+                    .strokeBorder(isSearchHighlighted ? p.borderSelected : Color.clear, lineWidth: 1.2)
+                    .padding(2.5)
             )
 
             if showDivider {
                 Rectangle()
-                    .fill(p.borderHairline)
+                    .fill(p.borderDivider)
                     .frame(height: 0.8)
                     .padding(.leading, 16)
             }
@@ -500,16 +751,16 @@ private struct MonochromeSegmentedControl<Option: Hashable & Identifiable>: View
                 } label: {
                     Text(title(opt))
                         .font(.system(size: 11.5, weight: isSelected ? .semibold : .medium))
-                        .foregroundStyle(isSelected ? p.inkPrimary : p.inkSecondary)
+                        .foregroundStyle(isSelected ? p.inkPrimary : p.inkMuted)
                         .padding(.horizontal, 10)
-                        .padding(.vertical, 4)
+                        .padding(.vertical, 4.5)
                         .background(
                             RoundedRectangle(cornerRadius: 6, style: .continuous)
-                                .fill(isSelected ? p.cardBg : Color.clear)
-                                .shadow(color: isSelected ? Color.black.opacity(0.08) : .clear, radius: 2, y: 1)
+                                .fill(isSelected ? p.elevatedSurface : Color.clear)
+                                .shadow(color: isSelected ? p.pillShadow : .clear, radius: 2.5, y: 1)
                                 .overlay(
                                     RoundedRectangle(cornerRadius: 6, style: .continuous)
-                                        .strokeBorder(isSelected ? p.borderHairline : Color.clear, lineWidth: 0.8)
+                                        .strokeBorder(isSelected ? p.borderHairline : Color.clear, lineWidth: 0.6)
                                 )
                         )
                         .contentShape(Rectangle())
@@ -521,10 +772,6 @@ private struct MonochromeSegmentedControl<Option: Hashable & Identifiable>: View
         .background(
             RoundedRectangle(cornerRadius: 8, style: .continuous)
                 .fill(p.subtleBg)
-                .overlay(
-                    RoundedRectangle(cornerRadius: 8, style: .continuous)
-                        .strokeBorder(p.borderHairline, lineWidth: 0.8)
-                )
         )
     }
 }
@@ -559,17 +806,17 @@ private struct KeycapBadge: View {
     var body: some View {
         let p = TahoePalette(colorScheme: colorScheme)
         Text(text)
-            .font(.system(size: 11.5, weight: .semibold, design: .monospaced))
+            .font(.system(size: 11.5, weight: .medium, design: .monospaced))
             .foregroundStyle(p.inkPrimary)
             .padding(.horizontal, 8)
             .padding(.vertical, 3.5)
             .frame(minWidth: minWidth)
             .background(
-                RoundedRectangle(cornerRadius: 6, style: .continuous)
-                    .fill(p.subtleBg)
+                RoundedRectangle(cornerRadius: 6.5, style: .continuous)
+                    .fill(p.chipBg)
                     .overlay(
-                        RoundedRectangle(cornerRadius: 6, style: .continuous)
-                            .strokeBorder(p.borderHairline, lineWidth: 0.9)
+                        RoundedRectangle(cornerRadius: 6.5, style: .continuous)
+                            .strokeBorder(p.borderHairline, lineWidth: 0.85)
                     )
             )
     }
@@ -584,12 +831,13 @@ private struct SettingsControlPillBackground: ViewModifier {
         content
             .frame(height: 27)
             .background(
-                RoundedRectangle(cornerRadius: 7, style: .continuous)
-                    .fill(isHighlighted ? p.activeBg : p.subtleBg)
+                RoundedRectangle(cornerRadius: 7.5, style: .continuous)
+                    .fill(isHighlighted ? p.activeBg : p.buttonBg)
                     .overlay(
-                        RoundedRectangle(cornerRadius: 7, style: .continuous)
+                        RoundedRectangle(cornerRadius: 7.5, style: .continuous)
                             .strokeBorder(isHighlighted ? p.activeBg : p.borderHairline, lineWidth: 0.9)
                     )
+                    .shadow(color: p.cardShadow, radius: 1.5, y: 0.8)
             )
     }
 }
@@ -631,14 +879,15 @@ private struct HotKeyRecorderControl: View {
             } label: {
                 HugeIconView(icon: hotKey == nil ? .refresh : .cancel01, size: 13)
                     .foregroundStyle(p.inkSecondary)
-                    .frame(width: 26, height: 26)
+                    .frame(width: 27, height: 27)
                     .background(
-                        RoundedRectangle(cornerRadius: 7, style: .continuous)
-                            .fill(p.subtleBg)
+                        RoundedRectangle(cornerRadius: 7.5, style: .continuous)
+                            .fill(p.buttonBg)
                             .overlay(
-                                RoundedRectangle(cornerRadius: 7, style: .continuous)
-                                    .strokeBorder(p.borderHairline, lineWidth: 0.8)
+                                RoundedRectangle(cornerRadius: 7.5, style: .continuous)
+                                    .strokeBorder(p.borderHairline, lineWidth: 0.9)
                             )
+                            .shadow(color: p.cardShadow, radius: 1.5, y: 0.8)
                     )
             }
             .buttonStyle(.plain)
@@ -709,14 +958,15 @@ private struct ClearableShortcutBadge: View {
             } label: {
                 HugeIconView(icon: shortcutText.isEmpty ? .refresh : .cancel01, size: 13)
                     .foregroundStyle(p.inkSecondary)
-                    .frame(width: 26, height: 26)
+                    .frame(width: 27, height: 27)
                     .background(
-                        RoundedRectangle(cornerRadius: 7, style: .continuous)
-                            .fill(p.subtleBg)
+                        RoundedRectangle(cornerRadius: 7.5, style: .continuous)
+                            .fill(p.buttonBg)
                             .overlay(
-                                RoundedRectangle(cornerRadius: 7, style: .continuous)
-                                    .strokeBorder(p.borderHairline, lineWidth: 0.8)
+                                RoundedRectangle(cornerRadius: 7.5, style: .continuous)
+                                    .strokeBorder(p.borderHairline, lineWidth: 0.9)
                             )
+                            .shadow(color: p.cardShadow, radius: 1.5, y: 0.8)
                     )
             }
             .buttonStyle(.plain)
@@ -821,14 +1071,15 @@ private struct TranslateShortcutRecorder: View {
             } label: {
                 HugeIconView(icon: shortcutText.isEmpty ? .refresh : .cancel01, size: 13)
                     .foregroundStyle(p.inkSecondary)
-                    .frame(width: 26, height: 26)
+                    .frame(width: 27, height: 27)
                     .background(
-                        RoundedRectangle(cornerRadius: 7, style: .continuous)
-                            .fill(p.subtleBg)
+                        RoundedRectangle(cornerRadius: 7.5, style: .continuous)
+                            .fill(p.buttonBg)
                             .overlay(
-                                RoundedRectangle(cornerRadius: 7, style: .continuous)
-                                    .strokeBorder(p.borderHairline, lineWidth: 0.8)
+                                RoundedRectangle(cornerRadius: 7.5, style: .continuous)
+                                    .strokeBorder(p.borderHairline, lineWidth: 0.9)
                             )
+                            .shadow(color: p.cardShadow, radius: 1.5, y: 0.8)
                     )
             }
             .buttonStyle(.plain)
@@ -938,12 +1189,12 @@ private struct MinimalInputField: View {
         .padding(.horizontal, 10)
         .padding(.vertical, 6)
         .background(
-            RoundedRectangle(cornerRadius: 7, style: .continuous)
-                .fill(p.subtleBg)
+            RoundedRectangle(cornerRadius: 7.5, style: .continuous)
+                .fill(p.buttonBg)
         )
         .overlay(
-            RoundedRectangle(cornerRadius: 7, style: .continuous)
-                .strokeBorder(isFocused ? p.inkPrimary : p.borderHairline, lineWidth: isFocused ? 1.2 : 0.9)
+            RoundedRectangle(cornerRadius: 7.5, style: .continuous)
+                .strokeBorder(isFocused ? p.borderSelected : p.borderHairline, lineWidth: isFocused ? 1.2 : 0.9)
         )
     }
 }
@@ -1069,29 +1320,13 @@ private struct InputAndDictionarySectionView: View {
                                 .foregroundStyle(p.inkSecondary)
                         }
                         Spacer()
-                        HStack(spacing: 5) {
-                            ForEach(CandidatePreviewSample.allCases) { sample in
-                                let active = (previewSample == sample)
-                                Button {
-                                    previewSample = sample
-                                    highlightedCandidateIndex = 0
-                                } label: {
-                                    Text(sample.label)
-                                        .font(.system(size: 11, weight: .medium))
-                                        .foregroundStyle(active ? p.activeInk : p.inkSecondary)
-                                        .padding(.horizontal, 8)
-                                        .padding(.vertical, 3.5)
-                                        .background(
-                                            RoundedRectangle(cornerRadius: 6, style: .continuous)
-                                                .fill(active ? p.activeBg : p.subtleBg)
-                                                .overlay(
-                                                    RoundedRectangle(cornerRadius: 6, style: .continuous)
-                                                        .strokeBorder(active ? Color.clear : p.borderHairline, lineWidth: 0.8)
-                                                )
-                                        )
-                                }
-                                .buttonStyle(.plain)
-                            }
+                        MonochromeSegmentedControl(
+                            options: CandidatePreviewSample.allCases,
+                            title: { $0.label },
+                            selection: $previewSample
+                        )
+                        .onChange(of: previewSample) { _, _ in
+                            highlightedCandidateIndex = 0
                         }
                     }
 
@@ -1144,15 +1379,15 @@ private struct InputAndDictionarySectionView: View {
                                 .fill(p.cardBg)
                                 .overlay(
                                     RoundedRectangle(cornerRadius: 9, style: .continuous)
-                                        .strokeBorder(p.borderStrong, lineWidth: 0.9)
+                                        .strokeBorder(p.borderHairline, lineWidth: 0.9)
                                 )
-                                .shadow(color: Color.black.opacity(0.05), radius: 5, y: 2)
+                                .shadow(color: p.cardShadow, radius: 4, y: 1.5)
                         )
                     }
                     .padding(12)
                     .background(
                         RoundedRectangle(cornerRadius: 10, style: .continuous)
-                            .fill(p.subtleBg)
+                            .fill(p.chipBg)
                             .overlay(
                                 RoundedRectangle(cornerRadius: 10, style: .continuous)
                                     .strokeBorder(p.borderHairline, lineWidth: 0.8)
@@ -1349,7 +1584,7 @@ private struct InputAndDictionarySectionView: View {
                         .buttonStyle(.plain)
 
                         if showDictFilesDrawer {
-                            Rectangle().fill(p.borderHairline).frame(height: 0.8)
+                            Rectangle().fill(p.borderDivider).frame(height: 0.8)
                             VStack(alignment: .leading, spacing: 10) {
                                 HStack(spacing: 8) {
                                     Button {
@@ -1485,8 +1720,9 @@ private struct InputAndDictionarySectionView: View {
         )
         .overlay(
             RoundedRectangle(cornerRadius: 11, style: .continuous)
-                .strokeBorder(isSelected ? p.inkPrimary : p.borderHairline, lineWidth: isSelected ? 1.5 : 0.9)
+                .strokeBorder(isSelected ? p.borderSelected : p.borderHairline, lineWidth: isSelected ? 1.35 : 0.9)
         )
+        .shadow(color: isSelected ? p.pillShadow : p.cardShadow, radius: isSelected ? 4 : 3, y: 1.5)
         .contentShape(Rectangle())
         .onTapGesture {
             if !isSelected && isAvailable && !settings.isSwitchingDictionary && !isRedeploying {
@@ -1581,20 +1817,22 @@ private struct AutoPairSheet: View {
                     } label: {
                         HStack {
                             Text(pair.label)
-                                .font(.system(size: 12.5, weight: .medium))
+                                .font(.system(size: 12.5, weight: isOn ? .semibold : .medium))
                             Spacer()
                             HugeIconView(icon: isOn ? .checkmarkCircle02 : .plusSign, size: 14)
+                                .foregroundStyle(isOn ? p.inkPrimary : p.inkMuted)
                         }
-                        .foregroundStyle(isOn ? p.activeInk : p.inkPrimary)
+                        .foregroundStyle(isOn ? p.inkPrimary : p.inkSecondary)
                         .padding(.horizontal, 11)
                         .padding(.vertical, 8)
                         .background(
                             RoundedRectangle(cornerRadius: 8, style: .continuous)
-                                .fill(isOn ? p.activeBg : p.subtleBg)
+                                .fill(isOn ? p.elevatedSurface : p.chipBg)
                                 .overlay(
                                     RoundedRectangle(cornerRadius: 8, style: .continuous)
-                                        .strokeBorder(isOn ? Color.clear : p.borderHairline, lineWidth: 0.8)
+                                        .strokeBorder(isOn ? p.borderSelected : p.borderHairline, lineWidth: isOn ? 1.25 : 0.85)
                                 )
+                                .shadow(color: isOn ? p.pillShadow : .clear, radius: 2.5, y: 1)
                         )
                     }
                     .buttonStyle(.plain)
@@ -1612,7 +1850,7 @@ private struct AutoPairSheet: View {
         }
         .padding(20)
         .frame(width: 440)
-        .background(p.cardBg)
+        .background(p.windowBg)
     }
 }
 
@@ -1673,7 +1911,7 @@ private struct FuzzyPinyinSheet: View {
         }
         .padding(20)
         .frame(width: 470)
-        .background(p.cardBg)
+        .background(p.windowBg)
     }
 
     private func fuzzyButton(_ rule: FuzzyPinyinRule, p: TahoePalette) -> some View {
@@ -1687,20 +1925,22 @@ private struct FuzzyPinyinSheet: View {
         } label: {
             HStack {
                 Text(rule.label)
-                    .font(.system(size: 12, weight: .medium, design: .monospaced))
+                    .font(.system(size: 12, weight: isOn ? .semibold : .medium, design: .monospaced))
                 Spacer()
                 HugeIconView(icon: isOn ? .checkmarkCircle02 : .plusSign, size: 13.5)
+                    .foregroundStyle(isOn ? p.inkPrimary : p.inkMuted)
             }
-            .foregroundStyle(isOn ? p.activeInk : p.inkPrimary)
+            .foregroundStyle(isOn ? p.inkPrimary : p.inkSecondary)
             .padding(.horizontal, 10)
             .padding(.vertical, 8)
             .background(
                 RoundedRectangle(cornerRadius: 8, style: .continuous)
-                    .fill(isOn ? p.activeBg : p.subtleBg)
+                    .fill(isOn ? p.elevatedSurface : p.chipBg)
                     .overlay(
                         RoundedRectangle(cornerRadius: 8, style: .continuous)
-                            .strokeBorder(isOn ? Color.clear : p.borderHairline, lineWidth: 0.8)
+                            .strokeBorder(isOn ? p.borderSelected : p.borderHairline, lineWidth: isOn ? 1.25 : 0.85)
                     )
+                    .shadow(color: isOn ? p.pillShadow : .clear, radius: 2.5, y: 1)
             )
         }
         .buttonStyle(.plain)
@@ -1754,7 +1994,7 @@ private struct VoiceCookieSheet: View {
                 }
                 .background(
                     RoundedRectangle(cornerRadius: 8, style: .continuous)
-                        .fill(p.subtleBg)
+                        .fill(p.chipBg)
                 )
                 .overlay(
                     RoundedRectangle(cornerRadius: 8, style: .continuous)
@@ -1815,7 +2055,7 @@ private struct VoiceCookieSheet: View {
         }
         .padding(20)
         .frame(width: 470)
-        .background(p.cardBg)
+        .background(p.windowBg)
     }
 }
 
@@ -1862,7 +2102,7 @@ private struct VoiceSectionView: View {
                     VStack(alignment: .leading, spacing: 14) {
                         HStack(spacing: 8) {
                             HugeIconView(icon: .infoCircle, size: 14)
-                                .foregroundStyle(p.inkSecondary)
+                                .foregroundStyle(p.inkMuted)
                             Text("可随时切换 3 套开源流派胶囊形态；图标与动效均与豆包、微信、千问等底层识别通道解耦。")
                                 .font(.system(size: 11.5))
                                 .foregroundStyle(p.inkSecondary)
@@ -1872,7 +2112,7 @@ private struct VoiceSectionView: View {
                         .padding(.vertical, 8)
                         .background(
                             RoundedRectangle(cornerRadius: 8, style: .continuous)
-                                .fill(p.subtleBg)
+                                .fill(p.chipBg)
                                 .overlay(
                                     RoundedRectangle(cornerRadius: 8, style: .continuous)
                                         .strokeBorder(p.borderHairline, lineWidth: 0.8)
@@ -1918,38 +2158,41 @@ private struct VoiceSectionView: View {
                                         VStack(alignment: .leading, spacing: 6) {
                                             HStack(spacing: 6) {
                                                 HugeIconView(icon: style.previewIcon, size: 15)
+                                                    .foregroundStyle(active ? p.inkPrimary : p.inkSecondary)
                                                 Text("\(style.codeTag) \(style.displayName)")
                                                     .font(.system(size: 12, weight: .semibold))
+                                                    .foregroundStyle(active ? p.inkPrimary : p.inkSecondary)
                                                     .lineLimit(1)
                                                 Spacer(minLength: 0)
                                                 if style == .splitPro {
                                                     Text("默认")
                                                         .font(.system(size: 9.5, weight: .semibold))
-                                                        .padding(.horizontal, 5)
+                                                        .foregroundStyle(active ? p.activeInk : p.inkMuted)
+                                                        .padding(.horizontal, 5.5)
                                                         .padding(.vertical, 1.5)
                                                         .background(
                                                             Capsule()
-                                                                .fill(active ? p.activeInk.opacity(0.18) : p.inkMuted.opacity(0.14))
+                                                                .fill(active ? p.activeBg : p.subtleBg)
                                                         )
                                                 }
                                             }
                                             Text(style.subtitle)
                                                 .font(.system(size: 10))
-                                                .foregroundStyle(active ? p.activeInk.opacity(0.76) : p.inkMuted)
+                                                .foregroundStyle(p.inkMuted)
                                                 .lineLimit(2)
                                                 .fixedSize(horizontal: false, vertical: true)
                                         }
-                                        .foregroundStyle(active ? p.activeInk : p.inkPrimary)
                                         .frame(maxWidth: .infinity, minHeight: 58, alignment: .topLeading)
                                         .padding(.horizontal, 11)
                                         .padding(.vertical, 9)
                                         .background(
                                             RoundedRectangle(cornerRadius: 10, style: .continuous)
-                                                .fill(active ? p.activeBg : p.subtleBg)
+                                                .fill(active ? p.elevatedSurface : p.chipBg)
                                                 .overlay(
                                                     RoundedRectangle(cornerRadius: 10, style: .continuous)
-                                                        .strokeBorder(active ? Color.clear : p.borderHairline, lineWidth: 0.8)
+                                                        .strokeBorder(active ? p.borderSelected : p.borderHairline, lineWidth: active ? 1.35 : 0.85)
                                                 )
+                                                .shadow(color: active ? p.pillShadow : .clear, radius: 3, y: 1.5)
                                         )
                                     }
                                     .buttonStyle(.plain)
@@ -1957,7 +2200,7 @@ private struct VoiceSectionView: View {
                             }
                         }
 
-                        Rectangle().fill(p.borderHairline).frame(height: 0.8)
+                        Rectangle().fill(p.borderDivider).frame(height: 0.8)
 
                         // Hub Icon Grid (Shared across all 3 capsule styles)
                         VStack(alignment: .leading, spacing: 8) {
@@ -1977,20 +2220,21 @@ private struct VoiceSectionView: View {
                                         VStack(spacing: 6) {
                                             HugeIconView(icon: option.hugeIcon, size: 18)
                                             Text(option.displayName)
-                                                .font(.system(size: 10.5, weight: .medium))
+                                                .font(.system(size: 10.5, weight: active ? .semibold : .medium))
                                                 .lineLimit(1)
                                         }
-                                        .foregroundStyle(active ? p.activeInk : p.inkPrimary)
+                                        .foregroundStyle(active ? p.inkPrimary : p.inkSecondary)
                                         .frame(maxWidth: .infinity)
                                         .padding(.vertical, 9)
                                         .padding(.horizontal, 4)
                                         .background(
                                             RoundedRectangle(cornerRadius: 10, style: .continuous)
-                                                .fill(active ? p.activeBg : p.subtleBg)
+                                                .fill(active ? p.elevatedSurface : p.chipBg)
                                                 .overlay(
                                                     RoundedRectangle(cornerRadius: 10, style: .continuous)
-                                                        .strokeBorder(active ? Color.clear : p.borderHairline, lineWidth: 0.8)
+                                                        .strokeBorder(active ? p.borderSelected : p.borderHairline, lineWidth: active ? 1.3 : 0.85)
                                                 )
+                                                .shadow(color: active ? p.pillShadow : .clear, radius: 2.5, y: 1)
                                         )
                                     }
                                     .buttonStyle(.plain)
@@ -1998,7 +2242,7 @@ private struct VoiceSectionView: View {
                             }
                         }
 
-                        Rectangle().fill(p.borderHairline).frame(height: 0.8)
+                        Rectangle().fill(p.borderDivider).frame(height: 0.8)
 
                         // Style-specific fine-tuning options
                         if settings.voiceHubCapsuleStyle == .splitPro {
@@ -2052,7 +2296,7 @@ private struct VoiceSectionView: View {
                                         ) {
                                             ForEach(VoiceHubIconAnimation.allCases) { anim in
                                                 let active = (settings.voiceHubIconAnimation == anim)
-                                                let cardIsDarkSurface = active ? (colorScheme != .dark) : (colorScheme == .dark)
+                                                let cardIsDarkSurface = (colorScheme == .dark)
                                                 Button {
                                                     settings.voiceHubIconAnimation = anim
                                                 } label: {
@@ -2068,25 +2312,26 @@ private struct VoiceSectionView: View {
                                                         VStack(alignment: .leading, spacing: 2) {
                                                             Text(anim.displayName)
                                                                 .font(.system(size: 12, weight: .semibold))
+                                                                .foregroundStyle(active ? p.inkPrimary : p.inkSecondary)
                                                                 .lineLimit(1)
                                                             Text(anim.subtitle)
                                                                 .font(.system(size: 10))
-                                                                .foregroundStyle(active ? p.activeInk.opacity(0.76) : p.inkMuted)
+                                                                .foregroundStyle(p.inkMuted)
                                                                 .lineLimit(1)
                                                         }
                                                         Spacer(minLength: 0)
                                                     }
-                                                    .foregroundStyle(active ? p.activeInk : p.inkPrimary)
                                                     .frame(maxWidth: .infinity, alignment: .leading)
                                                     .padding(.horizontal, 10)
                                                     .padding(.vertical, 8)
                                                     .background(
                                                         RoundedRectangle(cornerRadius: 9, style: .continuous)
-                                                            .fill(active ? p.activeBg : p.subtleBg)
+                                                            .fill(active ? p.elevatedSurface : p.chipBg)
                                                             .overlay(
                                                                 RoundedRectangle(cornerRadius: 9, style: .continuous)
-                                                                    .strokeBorder(active ? Color.clear : p.borderHairline, lineWidth: 0.8)
+                                                                    .strokeBorder(active ? p.borderSelected : p.borderHairline, lineWidth: active ? 1.3 : 0.85)
                                                             )
+                                                            .shadow(color: active ? p.pillShadow : .clear, radius: 2.5, y: 1)
                                                     )
                                                 }
                                                 .buttonStyle(.plain)
@@ -2265,7 +2510,7 @@ private struct VoiceSectionView: View {
 
                             if !isLast {
                                 Rectangle()
-                                    .fill(p.borderHairline)
+                                    .fill(p.borderDivider)
                                     .frame(height: 0.8)
                                     .padding(.leading, 58)
                             }
@@ -2321,16 +2566,14 @@ private struct VoiceSectionView: View {
                     ) {
                         HStack(spacing: 10) {
                             if settings.voiceSilenceAutoStop {
-                                Slider(
-                                    value: Binding(
-                                        get: { settings.voiceSilenceDuration },
-                                        set: { settings.voiceSilenceDuration = ($0 * 10).rounded() / 10 }
-                                    ),
-                                    in: 0.8...4.0
+                                NeutralSlider(
+                                    value: $settings.voiceSilenceDuration,
+                                    range: 0.8...4.0,
+                                    step: 0.1
                                 )
                                 .frame(width: 110)
                                 Text(String(format: "%.1f 秒", settings.voiceSilenceDuration))
-                                    .font(.system(size: 12, weight: .semibold, design: .monospaced))
+                                    .font(.system(size: 12, weight: .medium, design: .monospaced))
                                     .foregroundStyle(p.inkSecondary)
                                     .frame(width: 44, alignment: .trailing)
                             }
@@ -2347,16 +2590,14 @@ private struct VoiceSectionView: View {
                     ) {
                         HStack(spacing: 10) {
                             if settings.voiceDuckVolumeEnabled {
-                                Slider(
-                                    value: Binding(
-                                        get: { settings.voiceDuckVolumePercent },
-                                        set: { settings.voiceDuckVolumePercent = ($0 / 5).rounded() * 5 }
-                                    ),
-                                    in: 10...100
+                                NeutralSlider(
+                                    value: $settings.voiceDuckVolumePercent,
+                                    range: 10...100,
+                                    step: 5
                                 )
                                 .frame(width: 110)
                                 Text("-\(Int(settings.voiceDuckVolumePercent))%")
-                                    .font(.system(size: 12, weight: .semibold, design: .monospaced))
+                                    .font(.system(size: 12, weight: .medium, design: .monospaced))
                                     .foregroundStyle(p.inkSecondary)
                                     .frame(width: 44, alignment: .trailing)
                             }
@@ -2370,16 +2611,16 @@ private struct VoiceSectionView: View {
                         "麦克风设备",
                         isSearchHighlighted: isMatch("麦克风 设备")
                     ) {
-                        Picker("", selection: $settings.voiceMicrophoneUID) {
-                            Text("系统默认麦克风").tag("")
-                            ForEach(microphones) { mic in
-                                Text(mic.name).tag(mic.id)
-                            }
-                        }
-                        .labelsHidden()
-                        .pickerStyle(.menu)
-                        .fixedSize()
-                        .onChange(of: settings.voiceMicrophoneUID) { _, _ in
+                        let micOptions = [NeutralMenuOption(id: "", label: "系统默认麦克风")]
+                            + microphones.map { NeutralMenuOption(id: $0.id, label: $0.name) }
+                        let currentMicLabel = micOptions.first(where: { $0.id == settings.voiceMicrophoneUID })?.label ?? "系统默认麦克风"
+                        NeutralMenuPicker(
+                            selectedLabel: currentMicLabel,
+                            options: micOptions,
+                            selectedID: settings.voiceMicrophoneUID,
+                            showDividerAfterFirst: !microphones.isEmpty
+                        ) { newID in
+                            settings.voiceMicrophoneUID = newID
                             VoiceInputManager.shared.syncMicrophonePreference()
                         }
                     }
@@ -2429,18 +2670,18 @@ private struct VoiceSectionView: View {
     @ViewBuilder
     private func soundCueRow(title: String, subtitle: String, selection: Binding<String>, showDivider: Bool) -> some View {
         let current = selection.wrappedValue
+        let soundOptions = [NeutralMenuOption(id: "", label: "不发声")]
+            + systemSounds.map { NeutralMenuOption(id: $0, label: $0) }
         TahoeRow(title, subtitle: subtitle, showDivider: showDivider) {
             HStack(spacing: 8) {
-                Picker("", selection: selection) {
-                    Text("不发声").tag("")
-                    Divider()
-                    ForEach(systemSounds, id: \.self) { name in
-                        Text(name).tag(name)
-                    }
+                NeutralMenuPicker(
+                    selectedLabel: current.isEmpty ? "不发声" : current,
+                    options: soundOptions,
+                    selectedID: current,
+                    showDividerAfterFirst: !systemSounds.isEmpty
+                ) { newSound in
+                    selection.wrappedValue = newSound
                 }
-                .labelsHidden()
-                .pickerStyle(.menu)
-                .fixedSize()
 
                 Button {
                     VoiceSystemSoundPlayer.play(named: current)
@@ -2454,7 +2695,6 @@ private struct VoiceSectionView: View {
                 .disabled(current.isEmpty || !settings.voiceSoundEnabled)
             }
             .disabled(!settings.voiceSoundEnabled)
-            .opacity(settings.voiceSoundEnabled ? 1.0 : 0.45)
         }
     }
 }
@@ -3122,14 +3362,15 @@ private struct RewriteAndTranslateSectionView: View {
                                 HStack(spacing: 12) {
                                     ZStack {
                                         RoundedRectangle(cornerRadius: 8, style: .continuous)
-                                            .fill(isReady ? p.activeBg : p.subtleBg)
+                                            .fill(isReady ? p.elevatedSurface : p.chipBg)
                                             .overlay(
                                                 RoundedRectangle(cornerRadius: 8, style: .continuous)
-                                                    .strokeBorder(isReady ? Color.clear : p.borderHairline, lineWidth: 0.8)
+                                                    .strokeBorder(isReady ? p.borderSelected : p.borderHairline, lineWidth: isReady ? 1.15 : 0.85)
                                             )
+                                            .shadow(color: isReady ? p.pillShadow : .clear, radius: 2, y: 1)
                                             .frame(width: 30, height: 30)
                                         HugeIconView(icon: isLocal ? .cpu : .cloud, size: 15)
-                                            .foregroundStyle(isReady ? p.activeInk : p.inkPrimary)
+                                            .foregroundStyle(isReady ? p.inkPrimary : p.inkSecondary)
                                     }
 
                                     VStack(alignment: .leading, spacing: 2) {
@@ -3175,7 +3416,7 @@ private struct RewriteAndTranslateSectionView: View {
 
                                 if !isLast {
                                     Rectangle()
-                                        .fill(p.borderHairline)
+                                        .fill(p.borderDivider)
                                         .frame(height: 0.8)
                                         .padding(.leading, 58)
                                 }
@@ -3207,14 +3448,15 @@ private struct RewriteAndTranslateSectionView: View {
                         if availableModelOptions.isEmpty {
                             MonochromeTagPill(text: "未配置模型", tone: .warn)
                         } else {
-                            Picker("", selection: selectedRewriteModelKey) {
-                                ForEach(availableModelOptions) { option in
-                                    Text(option.label).tag(option.id)
-                                }
+                            let currentKey = selectedRewriteModelKey.wrappedValue
+                            let currentLabel = availableModelOptions.first(where: { $0.id == currentKey })?.label ?? availableModelOptions[0].label
+                            NeutralMenuPicker(
+                                selectedLabel: currentLabel,
+                                options: availableModelOptions.map { NeutralMenuOption(id: $0.id, label: $0.label) },
+                                selectedID: currentKey
+                            ) { newKey in
+                                selectedRewriteModelKey.wrappedValue = newKey
                             }
-                            .labelsHidden()
-                            .pickerStyle(.menu)
-                            .fixedSize()
                         }
                     }
 
@@ -3237,10 +3479,10 @@ private struct RewriteAndTranslateSectionView: View {
                             .padding(8)
                             .background(
                                 RoundedRectangle(cornerRadius: 8, style: .continuous)
-                                    .fill(p.subtleBg)
+                                    .fill(p.chipBg)
                                     .overlay(
                                         RoundedRectangle(cornerRadius: 8, style: .continuous)
-                                            .strokeBorder(p.borderHairline, lineWidth: 0.8)
+                                            .strokeBorder(p.borderHairline, lineWidth: 0.85)
                                     )
                             )
                     }
@@ -3270,45 +3512,51 @@ private struct RewriteAndTranslateSectionView: View {
                         if availableModelOptions.isEmpty {
                             MonochromeTagPill(text: "未配置模型", tone: .warn)
                         } else {
-                            Picker("", selection: selectedTranslateModelKey) {
-                                ForEach(availableModelOptions) { option in
-                                    Text(option.label).tag(option.id)
-                                }
+                            let currentKey = selectedTranslateModelKey.wrappedValue
+                            let currentLabel = availableModelOptions.first(where: { $0.id == currentKey })?.label ?? availableModelOptions[0].label
+                            NeutralMenuPicker(
+                                selectedLabel: currentLabel,
+                                options: availableModelOptions.map { NeutralMenuOption(id: $0.id, label: $0.label) },
+                                selectedID: currentKey
+                            ) { newKey in
+                                selectedTranslateModelKey.wrappedValue = newKey
                             }
-                            .labelsHidden()
-                            .pickerStyle(.menu)
-                            .fixedSize()
                         }
                     }
 
                     HStack(spacing: 12) {
+                        let langOptions = TranslateLanguage.allCases.map { NeutralMenuOption(id: $0.rawValue, label: $0.displayName) }
                         VStack(spacing: 10) {
                             HStack {
                                 Text("第一语言（默认目标）")
                                     .font(.system(size: 13, weight: .medium))
+                                    .foregroundStyle(p.inkPrimary)
                                 Spacer()
-                                Picker("", selection: $settings.translatePrimaryLanguage) {
-                                    ForEach(TranslateLanguage.allCases) { lang in
-                                        Text(lang.displayName).tag(lang)
+                                NeutralMenuPicker(
+                                    selectedLabel: settings.translatePrimaryLanguage.displayName,
+                                    options: langOptions,
+                                    selectedID: settings.translatePrimaryLanguage.rawValue
+                                ) { raw in
+                                    if let lang = TranslateLanguage(rawValue: raw) {
+                                        settings.translatePrimaryLanguage = lang
                                     }
                                 }
-                                .labelsHidden()
-                                .pickerStyle(.menu)
-                                .fixedSize()
                             }
 
                             HStack {
                                 Text("第二语言（互译方向）")
                                     .font(.system(size: 13, weight: .medium))
+                                    .foregroundStyle(p.inkPrimary)
                                 Spacer()
-                                Picker("", selection: $settings.translateSecondaryLanguage) {
-                                    ForEach(TranslateLanguage.allCases) { lang in
-                                        Text(lang.displayName).tag(lang)
+                                NeutralMenuPicker(
+                                    selectedLabel: settings.translateSecondaryLanguage.displayName,
+                                    options: langOptions,
+                                    selectedID: settings.translateSecondaryLanguage.rawValue
+                                ) { raw in
+                                    if let lang = TranslateLanguage(rawValue: raw) {
+                                        settings.translateSecondaryLanguage = lang
                                     }
                                 }
-                                .labelsHidden()
-                                .pickerStyle(.menu)
-                                .fixedSize()
                             }
                         }
 
@@ -3525,18 +3773,22 @@ private struct ProviderEditorSheet: View {
                                             } label: {
                                                 HStack(spacing: 8) {
                                                     HugeIconView(icon: isOn ? .checkmarkCircle02 : .plusSign, size: 13.5)
-                                                        .foregroundStyle(isOn ? p.activeInk : p.inkSecondary)
+                                                        .foregroundStyle(isOn ? p.inkPrimary : p.inkMuted)
                                                     Text(modelID)
-                                                        .font(.system(size: 12, design: .monospaced))
-                                                        .foregroundStyle(isOn ? p.activeInk : p.inkPrimary)
+                                                        .font(.system(size: 12, weight: isOn ? .semibold : .regular, design: .monospaced))
+                                                        .foregroundStyle(isOn ? p.inkPrimary : p.inkSecondary)
                                                         .lineLimit(1)
                                                     Spacer()
                                                 }
-                                                .padding(.horizontal, 8)
-                                                .padding(.vertical, 5)
+                                                .padding(.horizontal, 9)
+                                                .padding(.vertical, 5.5)
                                                 .background(
-                                                    RoundedRectangle(cornerRadius: 6, style: .continuous)
-                                                        .fill(isOn ? p.activeBg : Color.clear)
+                                                    RoundedRectangle(cornerRadius: 7, style: .continuous)
+                                                        .fill(isOn ? p.elevatedSurface : Color.clear)
+                                                        .overlay(
+                                                            RoundedRectangle(cornerRadius: 7, style: .continuous)
+                                                                .strokeBorder(isOn ? p.borderSelected : Color.clear, lineWidth: 1.05)
+                                                        )
                                                 )
                                             }
                                             .buttonStyle(.plain)
@@ -3695,13 +3947,21 @@ private struct PhrasesAndClipboardSectionView: View {
                             HStack(spacing: 10) {
                                 Text("1 云南省昆明市五华区翠湖南路 18 号")
                                     .font(.system(size: 12.5, weight: .medium))
-                                    .foregroundStyle(p.activeInk)
+                                    .foregroundStyle(p.inkPrimary)
                                     .padding(.horizontal, 9)
                                     .padding(.vertical, 4)
-                                    .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(p.activeBg))
+                                    .background(
+                                        RoundedRectangle(cornerRadius: 7, style: .continuous)
+                                            .fill(p.elevatedSurface)
+                                            .overlay(
+                                                RoundedRectangle(cornerRadius: 7, style: .continuous)
+                                                    .strokeBorder(p.borderSelected, lineWidth: 1.15)
+                                            )
+                                            .shadow(color: p.cardShadow, radius: 2, y: 1)
+                                    )
                                 Text("2 云南省")
                                     .font(.system(size: 12.5))
-                                    .foregroundStyle(p.inkSecondary)
+                                    .foregroundStyle(p.inkMuted)
                             }
                             Text("添加常用语后，输入触发码或内容前 3 字首字母即可直接上屏；在输入法下按 v + c 可浏览全部。")
                                 .font(.system(size: 12))
@@ -3745,7 +4005,7 @@ private struct PhrasesAndClipboardSectionView: View {
 
                                 if !isLast {
                                     Rectangle()
-                                        .fill(p.borderHairline)
+                                        .fill(p.borderDivider)
                                         .frame(height: 0.8)
                                         .padding(.leading, 16)
                                 }
@@ -3783,14 +4043,15 @@ private struct PhrasesAndClipboardSectionView: View {
                     }
 
                     TahoeRow("剪贴板保留时间", subtitle: "自动清理超过保留期限的历史条目") {
-                        Picker("", selection: $settings.clipboardRetentionDays) {
-                            ForEach(ClipboardRetentionDays.allCases) { option in
-                                Text(option.displayName).tag(option)
+                        NeutralMenuPicker(
+                            selectedLabel: settings.clipboardRetentionDays.displayName,
+                            options: ClipboardRetentionDays.allCases.map { NeutralMenuOption(id: String($0.rawValue), label: $0.displayName) },
+                            selectedID: String(settings.clipboardRetentionDays.rawValue)
+                        ) { raw in
+                            if let val = Int(raw), let opt = ClipboardRetentionDays(rawValue: val) {
+                                settings.clipboardRetentionDays = opt
                             }
                         }
-                        .labelsHidden()
-                        .pickerStyle(.menu)
-                        .fixedSize()
                         .disabled(!settings.clipboardEnabled)
                     }
 
@@ -3827,7 +4088,7 @@ private struct PhrasesAndClipboardSectionView: View {
                             .opacity(settings.clipboardEnabled ? 1.0 : 0.45)
 
                             if idx < recent.count - 1 {
-                                Rectangle().fill(p.borderHairline).frame(height: 0.8).padding(.leading, 16)
+                                Rectangle().fill(p.borderDivider).frame(height: 0.8).padding(.leading, 16)
                             }
                         }
                     }
@@ -3907,7 +4168,7 @@ private struct PhraseEditorSheet: View {
                     }
                     .padding(12)
 
-                    Rectangle().fill(p.borderHairline).frame(height: 0.8)
+                    Rectangle().fill(p.borderDivider).frame(height: 0.8)
 
                     HStack(spacing: 12) {
                         Text("输入码")
@@ -3941,7 +4202,7 @@ private struct PhraseEditorSheet: View {
         }
         .padding(20)
         .frame(width: 430)
-        .background(p.cardBg)
+        .background(p.windowBg)
         .onAppear {
             DispatchQueue.main.async { isContentFocused = true }
         }
@@ -4252,23 +4513,25 @@ private struct AdvancedAndAboutSectionView: View {
     private func metricBox(title: String, value: String, p: TahoePalette) -> some View {
         VStack(alignment: .leading, spacing: 5) {
             Text(title)
-                .font(.system(size: 11.5, weight: .semibold))
+                .font(.system(size: 11.5, weight: .medium))
                 .foregroundStyle(p.inkMuted)
             Text(value)
-                .font(.system(size: 15.5, weight: .semibold, design: .monospaced))
+                .font(.system(size: 15, weight: .semibold))
+                .monospacedDigit()
                 .foregroundStyle(p.inkPrimary)
                 .lineLimit(1)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(13)
+        .padding(14)
         .background(
-            RoundedRectangle(cornerRadius: 11, style: .continuous)
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
                 .fill(p.cardBg)
                 .overlay(
-                    RoundedRectangle(cornerRadius: 11, style: .continuous)
+                    RoundedRectangle(cornerRadius: 12, style: .continuous)
                         .strokeBorder(p.borderHairline, lineWidth: 0.9)
                 )
         )
+        .shadow(color: p.cardShadow, radius: 4, y: 1.5)
     }
 
     @ViewBuilder
@@ -4288,14 +4551,15 @@ private struct AdvancedAndAboutSectionView: View {
                     }
                     TahoeRow("语法模型版本", subtitle: grammarManager.statusMessage.isEmpty ? nil : grammarManager.statusMessage) {
                         HStack(spacing: 8) {
-                            Picker("", selection: $settings.selectedGrammarModel) {
-                                ForEach(GrammarModelKind.allCases) { kind in
-                                    Text(kind.displayName).tag(kind)
+                            NeutralMenuPicker(
+                                selectedLabel: settings.selectedGrammarModel.displayName,
+                                options: GrammarModelKind.allCases.map { NeutralMenuOption(id: $0.rawValue, label: $0.displayName) },
+                                selectedID: settings.selectedGrammarModel.rawValue
+                            ) { raw in
+                                if let kind = GrammarModelKind(rawValue: raw) {
+                                    settings.selectedGrammarModel = kind
                                 }
                             }
-                            .labelsHidden()
-                            .pickerStyle(.menu)
-                            .fixedSize()
 
                             let selected = settings.selectedGrammarModel
                             let installed = grammarManager.installedModels.contains(selected)
@@ -4313,8 +4577,7 @@ private struct AdvancedAndAboutSectionView: View {
                     }
 
                     if grammarManager.isDownloading {
-                        ProgressView(value: grammarManager.progress)
-                            .progressViewStyle(.linear)
+                        NeutralLinearProgressBar(value: grammarManager.progress)
                             .padding(.horizontal, 16)
                             .padding(.vertical, 8)
                     }
@@ -4346,8 +4609,7 @@ private struct AdvancedAndAboutSectionView: View {
                     }
 
                     if neuralReranker.isDownloading {
-                        ProgressView(value: neuralReranker.downloadProgress)
-                            .progressViewStyle(.linear)
+                        NeutralLinearProgressBar(value: neuralReranker.downloadProgress)
                             .padding(.horizontal, 16)
                             .padding(.vertical, 8)
                     }
@@ -4567,10 +4829,14 @@ private struct AdvancedAndAboutSectionView: View {
                     HStack(spacing: 14) {
                         ZStack {
                             RoundedRectangle(cornerRadius: 11, style: .continuous)
-                                .fill(p.activeBg)
+                                .fill(p.chipBg)
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 11, style: .continuous)
+                                        .strokeBorder(p.borderHairline, lineWidth: 0.9)
+                                )
                                 .frame(width: 44, height: 44)
                             HugeIconView(icon: .monogramP, size: 22)
-                                .foregroundStyle(p.activeInk)
+                                .foregroundStyle(p.inkPrimary)
                         }
 
                         VStack(alignment: .leading, spacing: 4) {
@@ -4606,13 +4872,12 @@ private struct AdvancedAndAboutSectionView: View {
                     .padding(16)
 
                     if appUpdater.isUpdating {
-                        ProgressView(value: appUpdater.downloadProgress)
-                            .progressViewStyle(.linear)
+                        NeutralLinearProgressBar(value: appUpdater.downloadProgress)
                             .padding(.horizontal, 16)
                             .padding(.bottom, 10)
                     }
 
-                    Rectangle().fill(p.borderHairline).frame(height: 0.8)
+                    Rectangle().fill(p.borderDivider).frame(height: 0.8)
 
                     TahoeRow("自动检查软件更新", subtitle: "启动时静默检查上游新版本", showDivider: false) {
                         Toggle("", isOn: $settings.autoCheckAppUpdates).labelsHidden().toggleStyle(MonochromeToggleStyle())
@@ -4845,6 +5110,7 @@ private struct SettingsRootView: View {
     @ObservedObject var settings = InputSettings.shared
     @ObservedObject var navigator = SettingsNavigator.shared
     @State private var searchQuery: String = ""
+    @State private var hoveredSection: SettingsSection?
     @FocusState private var isSearchFocused: Bool
 
     private var shortDictName: String {
@@ -4930,8 +5196,9 @@ private struct SettingsRootView: View {
                         .fill(p.cardBg)
                         .overlay(
                             RoundedRectangle(cornerRadius: 8, style: .continuous)
-                                .strokeBorder(p.borderHairline, lineWidth: 0.9)
+                                .strokeBorder(isSearchFocused ? p.borderSelected : p.borderHairline, lineWidth: isSearchFocused ? 1.15 : 0.9)
                         )
+                        .shadow(color: p.cardShadow, radius: 2, y: 1)
                 )
                 .padding(.horizontal, 12)
                 .padding(.bottom, 10)
@@ -4941,6 +5208,7 @@ private struct SettingsRootView: View {
                     VStack(spacing: 3) {
                         ForEach(SettingsSection.allCases) { sec in
                             let isSelected = (navigator.section == sec)
+                            let isHovered = (hoveredSection == sec && !isSelected)
                             let hits = sec.matchCount(for: trimmedQuery)
                             Button {
                                 isSearchFocused = false
@@ -4949,30 +5217,44 @@ private struct SettingsRootView: View {
                             } label: {
                                 HStack(spacing: 10) {
                                     HugeIconView(icon: sec.icon, size: 16)
+                                        .foregroundStyle(isSelected ? p.inkPrimary : p.inkMuted)
                                     Text(sec.title)
                                         .font(.system(size: 13, weight: isSelected ? .semibold : .medium))
                                     Spacer(minLength: 4)
                                     if !trimmedQuery.isEmpty && hits > 0 {
                                         Text("\(hits)")
                                             .font(.system(size: 10.5, weight: .semibold, design: .monospaced))
+                                            .foregroundStyle(isSelected ? p.inkPrimary : p.inkSecondary)
                                             .padding(.horizontal, 6)
                                             .padding(.vertical, 1.5)
                                             .background(
                                                 Capsule(style: .continuous)
-                                                    .fill(isSelected ? p.activeInk.opacity(0.18) : p.subtleBg)
+                                                    .fill(isSelected ? p.subtleBg : p.cardBg)
+                                                    .overlay(
+                                                        Capsule(style: .continuous)
+                                                            .strokeBorder(p.borderHairline, lineWidth: 0.7)
+                                                    )
                                             )
                                     }
                                 }
-                                .foregroundStyle(isSelected ? p.activeInk : p.inkSecondary)
+                                .foregroundStyle(isSelected ? p.inkPrimary : p.inkSecondary)
                                 .padding(.horizontal, 10)
                                 .padding(.vertical, 8)
                                 .background(
-                                    RoundedRectangle(cornerRadius: 9, style: .continuous)
-                                        .fill(isSelected ? p.activeBg : Color.clear)
+                                    RoundedRectangle(cornerRadius: 8.5, style: .continuous)
+                                        .fill(isSelected ? p.elevatedSurface : (isHovered ? p.hoverBg : Color.clear))
+                                        .overlay(
+                                            RoundedRectangle(cornerRadius: 8.5, style: .continuous)
+                                                .strokeBorder(isSelected ? p.borderHairline : Color.clear, lineWidth: 0.8)
+                                        )
+                                        .shadow(color: isSelected ? p.pillShadow : .clear, radius: 2.5, y: 1)
                                 )
                                 .contentShape(Rectangle())
                             }
                             .buttonStyle(.plain)
+                            .onHover { inside in
+                                hoveredSection = inside ? sec : (hoveredSection == sec ? nil : hoveredSection)
+                            }
                         }
                     }
                     .padding(.horizontal, 10)
@@ -4987,7 +5269,7 @@ private struct SettingsRootView: View {
                         HStack(spacing: 6) {
                             Circle()
                                 .fill(p.okInk)
-                                .frame(width: 7, height: 7)
+                                .frame(width: 6, height: 6)
                             Text("Rime 1.17.0 就绪")
                                 .font(.system(size: 11))
                                 .foregroundStyle(p.inkMuted)

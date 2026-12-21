@@ -117,7 +117,72 @@ enum OnboardingStep: Int, CaseIterable {
     }
 }
 
+private struct OnboardingNeutralPalette {
+    let isDark: Bool
+
+    init(colorScheme: ColorScheme) {
+        self.isDark = (colorScheme == .dark)
+    }
+
+    var windowBg: Color {
+        isDark ? Color(red: 0.067, green: 0.067, blue: 0.075) : Color(red: 0.965, green: 0.965, blue: 0.973)
+    }
+
+    var cardBg: Color {
+        isDark ? Color(red: 0.094, green: 0.094, blue: 0.106) : Color.white
+    }
+
+    var chipBg: Color {
+        isDark ? Color(red: 0.122, green: 0.122, blue: 0.137) : Color(red: 0.969, green: 0.969, blue: 0.976)
+    }
+
+    var subtleBg: Color {
+        isDark ? Color(red: 0.114, green: 0.114, blue: 0.129) : Color(red: 0.945, green: 0.945, blue: 0.953)
+    }
+
+    var activeBg: Color {
+        isDark ? Color(red: 0.957, green: 0.957, blue: 0.961) : Color(red: 0.110, green: 0.110, blue: 0.122)
+    }
+
+    var activeInk: Color {
+        isDark ? Color(red: 0.078, green: 0.078, blue: 0.086) : Color(red: 0.980, green: 0.980, blue: 0.984)
+    }
+
+    var inkPrimary: Color {
+        isDark ? Color(red: 0.957, green: 0.957, blue: 0.961) : Color(red: 0.078, green: 0.078, blue: 0.086)
+    }
+
+    var inkSecondary: Color {
+        isDark ? Color(red: 0.631, green: 0.631, blue: 0.667) : Color(red: 0.361, green: 0.361, blue: 0.384)
+    }
+
+    var inkMuted: Color {
+        isDark ? Color(red: 0.443, green: 0.443, blue: 0.478) : Color(red: 0.541, green: 0.541, blue: 0.569)
+    }
+
+    var borderHairline: Color {
+        isDark ? Color.white.opacity(0.085) : Color(red: 0.902, green: 0.902, blue: 0.914)
+    }
+
+    var borderStrong: Color {
+        isDark ? Color.white.opacity(0.18) : Color(red: 0.831, green: 0.831, blue: 0.847)
+    }
+
+    var borderSelected: Color {
+        isDark ? Color(red: 0.894, green: 0.894, blue: 0.906) : Color(red: 0.094, green: 0.094, blue: 0.106)
+    }
+
+    var okInk: Color {
+        isDark ? Color(red: 0.290, green: 0.871, blue: 0.502) : Color(red: 0.086, green: 0.639, blue: 0.290)
+    }
+
+    var cardShadow: Color {
+        isDark ? Color.black.opacity(0.32) : Color.black.opacity(0.06)
+    }
+}
+
 private struct OnboardingWizardView: View {
+    @Environment(\.colorScheme) private var colorScheme
     let openSettingsOnFinish: Bool
     let onFinish: () -> Void
 
@@ -136,19 +201,19 @@ private struct OnboardingWizardView: View {
     }
 
     private let pollTimer = Timer.publish(every: 0.8, on: .main, in: .common).autoconnect()
-    private let brandBlue = Color(red: 0.27, green: 0.51, blue: 0.99)
 
     private var micGranted: Bool { micStatus == .authorized }
 
     var body: some View {
+        let p = OnboardingNeutralPalette(colorScheme: colorScheme)
         VStack(spacing: 0) {
-            // Top blue progress bar
+            // Top neutral progress bar
             GeometryReader { geo in
                 ZStack(alignment: .leading) {
                     Rectangle()
-                        .fill(Color.primary.opacity(0.06))
+                        .fill(p.subtleBg)
                     Rectangle()
-                        .fill(brandBlue)
+                        .fill(p.activeBg)
                         .frame(width: geo.size.width * step.progress)
                         .animation(.easeInOut(duration: 0.28), value: step)
                 }
@@ -157,26 +222,22 @@ private struct OnboardingWizardView: View {
 
             HStack(spacing: 0) {
                 // Left column: content & primary action
-                leftPanel
+                leftPanel(p: p)
                     .frame(width: 360)
                     .frame(maxHeight: .infinity)
-                    .background(Color(nsColor: .windowBackgroundColor))
+                    .background(p.cardBg)
+
+                Rectangle()
+                    .fill(p.borderHairline)
+                    .frame(width: 0.9)
 
                 // Right column: visual illustration
-                rightIllustration
+                rightIllustration(p: p)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .background(
-                        LinearGradient(
-                            colors: [
-                                brandBlue.opacity(0.04),
-                                brandBlue.opacity(0.09)
-                            ],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        )
-                    )
+                    .background(p.windowBg)
             }
         }
+        .tint(p.inkPrimary)
         .frame(width: 780, height: 500)
         .onAppear {
             refreshStatus()
@@ -197,57 +258,63 @@ private struct OnboardingWizardView: View {
     }
 
     @ViewBuilder
-    private var leftPanel: some View {
+    private func leftPanel(p: OnboardingNeutralPalette) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             Spacer()
 
             switch step {
             case .addInputSource:
-                stepBadge(icon: "globe")
+                stepBadge(icon: .globe, p: p)
                 Spacer().frame(height: 22)
                 Text("添加 iType")
-                    .font(.system(size: 26, weight: .bold))
+                    .font(.system(size: 25, weight: .semibold))
+                    .foregroundStyle(p.inkPrimary)
                 Spacer().frame(height: 12)
                 Text("请先在「系统设置 → 键盘 → 输入法」中点击「编辑… → +」，选择「简体中文 → iType」完成添加。")
-                    .font(.system(size: 14))
-                    .foregroundStyle(.secondary)
+                    .font(.system(size: 13.5))
+                    .foregroundStyle(p.inkSecondary)
                     .lineSpacing(4)
                 Spacer().frame(height: 28)
-                primaryButton(title: "打开键盘设置") {
+                primaryButton(title: "打开键盘设置", p: p) {
                     openKeyboardSettings()
                 }
-                Spacer().frame(height: 12)
+                Spacer().frame(height: 10)
                 Button {
                     withAnimation(.easeInOut(duration: 0.22)) {
                         step = .microphone
                     }
                 } label: {
                     Text("已添加，下一步")
-                        .font(.system(size: 14.5, weight: .medium))
-                        .foregroundStyle(brandBlue)
+                        .font(.system(size: 14, weight: .medium))
+                        .foregroundStyle(p.inkPrimary)
                         .frame(maxWidth: .infinity)
                         .frame(height: 40)
                         .background(
                             Capsule()
-                                .stroke(brandBlue.opacity(0.45), lineWidth: 1)
+                                .fill(p.cardBg)
+                                .overlay(
+                                    Capsule()
+                                        .stroke(p.borderStrong, lineWidth: 0.9)
+                                )
                         )
                 }
                 .buttonStyle(.plain)
 
             case .microphone:
-                stepBadge(icon: "mic")
+                stepBadge(icon: .mic01, p: p)
                 Spacer().frame(height: 22)
                 Text("开启麦克风权限")
-                    .font(.system(size: 26, weight: .bold))
+                    .font(.system(size: 25, weight: .semibold))
+                    .foregroundStyle(p.inkPrimary)
                 Spacer().frame(height: 12)
                 Text(micGranted
                      ? "已获得麦克风权限，点击下方按钮继续设置语音快捷键。"
                      : "iType 需要此权限才能实现语音输入功能，请在弹出的系统提示框中点击「允许」。")
-                    .font(.system(size: 14))
-                    .foregroundStyle(.secondary)
+                    .font(.system(size: 13.5))
+                    .foregroundStyle(p.inkSecondary)
                     .lineSpacing(4)
                 Spacer().frame(height: 32)
-                primaryButton(title: micGranted ? "下一步" : "去授权") {
+                primaryButton(title: micGranted ? "下一步" : "去授权", p: p) {
                     if micGranted {
                         withAnimation(.easeInOut(duration: 0.22)) {
                             step = .voiceShortcut
@@ -264,49 +331,50 @@ private struct OnboardingWizardView: View {
                     }
                     .buttonStyle(.plain)
                     .font(.system(size: 12.5))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(p.inkMuted)
                     .padding(.top, 14)
                 }
 
             case .voiceShortcut:
-                stepBadge(icon: "keyboard")
+                stepBadge(icon: .keyboard, p: p)
                 Spacer().frame(height: 22)
                 Text("语音快捷键设置")
-                    .font(.system(size: 26, weight: .bold))
+                    .font(.system(size: 25, weight: .semibold))
+                    .foregroundStyle(p.inkPrimary)
                 Spacer().frame(height: 12)
                 Text("推荐使用 fn 键，也可更换为其他快捷键。")
-                    .font(.system(size: 14))
-                    .foregroundStyle(.secondary)
+                    .font(.system(size: 13.5))
+                    .foregroundStyle(p.inkSecondary)
                 Spacer().frame(height: 22)
 
                 Button(action: toggleRecordingShortcut) {
                     HStack {
                         Spacer()
                         Text(isRecordingShortcut ? "请按下快捷键…" : displayShortcutLabel)
-                            .font(.system(size: 15, weight: .medium))
-                            .foregroundStyle(isRecordingShortcut ? brandBlue : .primary)
+                            .font(.system(size: 14.5, weight: .medium, design: .monospaced))
+                            .foregroundStyle(isRecordingShortcut ? p.activeInk : p.inkPrimary)
                         Spacer()
                     }
-                    .frame(height: 46)
+                    .frame(height: 44)
                     .background(
                         Capsule()
-                            .fill(Color(nsColor: .controlBackgroundColor))
+                            .fill(isRecordingShortcut ? p.activeBg : p.chipBg)
                     )
                     .overlay(
                         Capsule()
-                            .stroke(isRecordingShortcut ? brandBlue : Color.primary.opacity(0.14), lineWidth: isRecordingShortcut ? 1.5 : 1)
+                            .stroke(isRecordingShortcut ? p.activeBg : p.borderHairline, lineWidth: 1)
                     )
                 }
                 .buttonStyle(.plain)
 
                 Text("点击输入框录入快捷键，最多 3 个键。")
                     .font(.system(size: 12))
-                    .foregroundStyle(.tertiary)
+                    .foregroundStyle(p.inkMuted)
                     .padding(.top, 8)
                     .padding(.leading, 6)
 
                 Spacer().frame(height: 24)
-                primaryButton(title: "下一步") {
+                primaryButton(title: "下一步", p: p) {
                     stopRecordingShortcut()
                     withAnimation(.easeInOut(duration: 0.22)) {
                         step = .accessibility
@@ -314,19 +382,20 @@ private struct OnboardingWizardView: View {
                 }
 
             case .accessibility:
-                stepBadge(icon: "hand.raised")
+                stepBadge(icon: .shieldCheck, p: p)
                 Spacer().frame(height: 22)
                 Text("开启辅助功能权限")
-                    .font(.system(size: 26, weight: .bold))
+                    .font(.system(size: 25, weight: .semibold))
+                    .foregroundStyle(p.inkPrimary)
                 Spacer().frame(height: 12)
                 Text(axGranted
                      ? "已开启辅助功能权限，点击下方按钮进入 iType 设置。"
                      : "用于划词翻译、剪贴板自动粘贴与光标位置跟随，请在系统设置中勾选「iType」。")
-                    .font(.system(size: 14))
-                    .foregroundStyle(.secondary)
+                    .font(.system(size: 13.5))
+                    .foregroundStyle(p.inkSecondary)
                     .lineSpacing(4)
                 Spacer().frame(height: 32)
-                primaryButton(title: axGranted ? "进入设置" : "去授权") {
+                primaryButton(title: axGranted ? "进入设置" : "去授权", p: p) {
                     if axGranted {
                         onFinish()
                     } else {
@@ -339,7 +408,7 @@ private struct OnboardingWizardView: View {
                     }
                     .buttonStyle(.plain)
                     .font(.system(size: 12.5))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(p.inkMuted)
                     .padding(.top, 14)
                 }
             }
@@ -350,12 +419,12 @@ private struct OnboardingWizardView: View {
     }
 
     @ViewBuilder
-    private var rightIllustration: some View {
+    private func rightIllustration(p: OnboardingNeutralPalette) -> some View {
         ZStack {
-            // Subtle concentric rings
+            // Subtle neutral concentric rings
             ForEach(0..<4, id: \.self) { idx in
                 Circle()
-                    .stroke(brandBlue.opacity(0.08 - Double(idx) * 0.015), lineWidth: 1.5)
+                    .stroke(p.inkPrimary.opacity(0.055 - Double(idx) * 0.011), lineWidth: 1)
                     .frame(width: CGFloat(140 + idx * 64), height: CGFloat(140 + idx * 64))
             }
 
@@ -364,114 +433,146 @@ private struct OnboardingWizardView: View {
                 VStack(spacing: 14) {
                     ZStack {
                         Circle()
-                            .fill(inputSourceAdded ? Color.green.opacity(0.15) : brandBlue.opacity(0.14))
-                            .frame(width: 64, height: 64)
-                        Image(systemName: inputSourceAdded ? "checkmark.circle.fill" : "keyboard")
-                            .font(.system(size: 28, weight: .semibold))
-                            .foregroundStyle(inputSourceAdded ? .green : brandBlue)
+                            .fill(p.chipBg)
+                            .overlay(
+                                Circle()
+                                    .strokeBorder(p.borderHairline, lineWidth: 0.9)
+                            )
+                            .frame(width: 60, height: 60)
+                        HugeIconView(icon: inputSourceAdded ? .checkmarkCircle02 : .keyboard, size: 26)
+                            .foregroundStyle(inputSourceAdded ? p.okInk : p.inkPrimary)
                     }
 
                     Text("系统设置 → 键盘 → 输入法")
-                        .font(.system(size: 14, weight: .semibold))
+                        .font(.system(size: 13.5, weight: .semibold))
+                        .foregroundStyle(p.inkPrimary)
 
                     VStack(alignment: .leading, spacing: 8) {
-                        Label("1. 点击「输入法」右侧的「编辑…」", systemImage: "1.circle.fill")
-                        Label("2. 点击左下角「+」按钮", systemImage: "2.circle.fill")
-                        Label("3. 选择「简体中文 → iType」", systemImage: "3.circle.fill")
+                        Text("1. 点击「输入法」右侧的「编辑…」")
+                        Text("2. 点击左下角「+」按钮")
+                        Text("3. 选择「简体中文 → iType」")
                     }
                     .font(.system(size: 12.5))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(p.inkSecondary)
                     .padding(14)
                     .frame(width: 260, alignment: .leading)
                     .background(
-                        RoundedRectangle(cornerRadius: 10)
-                            .fill(Color(nsColor: .controlBackgroundColor))
+                        RoundedRectangle(cornerRadius: 10, style: .continuous)
+                            .fill(p.chipBg)
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                                    .strokeBorder(p.borderHairline, lineWidth: 0.85)
+                            )
                     )
                 }
                 .padding(24)
                 .background(
-                    RoundedRectangle(cornerRadius: 16, style: .continuous)
-                        .fill(Color(nsColor: .windowBackgroundColor))
-                        .shadow(color: .black.opacity(0.1), radius: 20, y: 8)
+                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        .fill(p.cardBg)
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                .strokeBorder(p.borderHairline, lineWidth: 0.9)
+                        )
+                        .shadow(color: p.cardShadow, radius: 14, y: 6)
                 )
 
             case .microphone:
                 VStack(spacing: 14) {
                     ZStack(alignment: .bottomTrailing) {
-                        RoundedRectangle(cornerRadius: 16, style: .continuous)
-                            .fill(brandBlue)
-                            .frame(width: 56, height: 56)
-                        Image(systemName: "hand.raised.fill")
-                            .font(.system(size: 26))
-                            .foregroundStyle(.white)
-                            .frame(width: 56, height: 56)
-                        Circle()
-                            .fill(Color.secondary)
-                            .frame(width: 22, height: 22)
+                        RoundedRectangle(cornerRadius: 14, style: .continuous)
+                            .fill(p.chipBg)
                             .overlay(
-                                Image(systemName: "mic.fill")
-                                    .font(.system(size: 11))
-                                    .foregroundStyle(.white)
+                                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                    .strokeBorder(p.borderHairline, lineWidth: 0.9)
+                            )
+                            .frame(width: 54, height: 54)
+                        HugeIconView(icon: .mic01, size: 24)
+                            .foregroundStyle(p.inkPrimary)
+                            .frame(width: 54, height: 54)
+                        Circle()
+                            .fill(micGranted ? p.okInk : p.activeBg)
+                            .frame(width: 20, height: 20)
+                            .overlay(
+                                HugeIconView(icon: micGranted ? .tick02 : .voice, size: 11)
+                                    .foregroundStyle(micGranted ? Color.white : p.activeInk)
                             )
                             .offset(x: 4, y: 4)
                     }
 
                     Text("“iType”想访问麦克风。")
-                        .font(.system(size: 14, weight: .semibold))
+                        .font(.system(size: 13.5, weight: .semibold))
+                        .foregroundStyle(p.inkPrimary)
                     Text("iType 需要麦克风权限，以便在您按下快捷键时录制语音进行转写。")
                         .font(.system(size: 11.5))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(p.inkMuted)
                         .multilineTextAlignment(.center)
                         .frame(maxWidth: 230)
 
                     HStack(spacing: 10) {
                         Text("不允许")
-                            .font(.system(size: 12.5))
-                            .frame(width: 100, height: 28)
-                            .background(RoundedRectangle(cornerRadius: 6).fill(Color.primary.opacity(0.07)))
+                            .font(.system(size: 12))
+                            .foregroundStyle(p.inkSecondary)
+                            .frame(width: 98, height: 28)
+                            .background(
+                                RoundedRectangle(cornerRadius: 7, style: .continuous)
+                                    .fill(p.chipBg)
+                                    .overlay(
+                                        RoundedRectangle(cornerRadius: 7, style: .continuous)
+                                            .strokeBorder(p.borderHairline, lineWidth: 0.85)
+                                    )
+                            )
                         Text("允许")
-                            .font(.system(size: 12.5, weight: .medium))
-                            .foregroundStyle(.white)
-                            .frame(width: 100, height: 28)
-                            .background(RoundedRectangle(cornerRadius: 6).fill(brandBlue))
+                            .font(.system(size: 12, weight: .semibold))
+                            .foregroundStyle(p.activeInk)
+                            .frame(width: 98, height: 28)
+                            .background(
+                                RoundedRectangle(cornerRadius: 7, style: .continuous)
+                                    .fill(p.activeBg)
+                            )
                     }
                     .padding(.top, 4)
                 }
                 .padding(24)
                 .background(
-                    RoundedRectangle(cornerRadius: 16, style: .continuous)
-                        .fill(Color(nsColor: .windowBackgroundColor))
-                        .shadow(color: .black.opacity(0.1), radius: 20, y: 8)
+                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        .fill(p.cardBg)
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                .strokeBorder(p.borderHairline, lineWidth: 0.9)
+                        )
+                        .shadow(color: p.cardShadow, radius: 14, y: 6)
                 )
 
             case .voiceShortcut:
-                VStack(spacing: 10) {
+                VStack(spacing: 8) {
                     HStack(spacing: 8) {
                         ForEach(0..<4, id: \.self) { _ in
-                            RoundedRectangle(cornerRadius: 8)
-                                .stroke(Color.primary.opacity(0.1), lineWidth: 1)
-                                .background(RoundedRectangle(cornerRadius: 8).fill(Color(nsColor: .windowBackgroundColor)))
+                            RoundedRectangle(cornerRadius: 8, style: .continuous)
+                                .fill(p.chipBg)
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 8, style: .continuous)
+                                        .stroke(p.borderHairline, lineWidth: 0.9)
+                                )
                                 .frame(width: 56, height: 48)
                         }
                     }
                     HStack(spacing: 8) {
                         ZStack {
                             RoundedRectangle(cornerRadius: 10, style: .continuous)
-                                .fill(brandBlue)
+                                .fill(p.activeBg)
                                 .frame(width: 68, height: 64)
-                                .shadow(color: brandBlue.opacity(0.35), radius: 12, y: 6)
+                                .shadow(color: p.cardShadow, radius: 10, y: 5)
                             VStack {
                                 HStack {
                                     Spacer()
                                     Text(displayShortcutLabel)
-                                        .font(.system(size: 13, weight: .semibold))
-                                        .foregroundStyle(.white)
+                                        .font(.system(size: 12.5, weight: .semibold, design: .monospaced))
+                                        .foregroundStyle(p.activeInk)
                                 }
                                 Spacer()
                                 HStack {
-                                    Image(systemName: "globe")
-                                        .font(.system(size: 15))
-                                        .foregroundStyle(.white.opacity(0.9))
+                                    HugeIconView(icon: .globe, size: 14)
+                                        .foregroundStyle(p.activeInk.opacity(0.85))
                                     Spacer()
                                 }
                             }
@@ -479,33 +580,44 @@ private struct OnboardingWizardView: View {
                             .frame(width: 68, height: 64)
                         }
                         ForEach(0..<3, id: \.self) { _ in
-                            RoundedRectangle(cornerRadius: 8)
-                                .stroke(Color.primary.opacity(0.1), lineWidth: 1)
-                                .background(RoundedRectangle(cornerRadius: 8).fill(Color(nsColor: .windowBackgroundColor)))
+                            RoundedRectangle(cornerRadius: 8, style: .continuous)
+                                .fill(p.chipBg)
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 8, style: .continuous)
+                                        .stroke(p.borderHairline, lineWidth: 0.9)
+                                )
                                 .frame(width: 56, height: 56)
                         }
                     }
                 }
-                .padding(24)
+                .padding(22)
                 .background(
-                    RoundedRectangle(cornerRadius: 18, style: .continuous)
-                        .fill(Color(nsColor: .windowBackgroundColor).opacity(0.9))
-                        .shadow(color: .black.opacity(0.08), radius: 18, y: 6)
+                    RoundedRectangle(cornerRadius: 16, style: .continuous)
+                        .fill(p.cardBg)
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                                .strokeBorder(p.borderHairline, lineWidth: 0.9)
+                        )
+                        .shadow(color: p.cardShadow, radius: 14, y: 6)
                 )
 
             case .accessibility:
                 VStack(spacing: 14) {
                     ZStack {
                         Circle()
-                            .fill(axGranted ? Color.green.opacity(0.15) : brandBlue.opacity(0.14))
-                            .frame(width: 60, height: 60)
-                        Image(systemName: axGranted ? "checkmark.shield.fill" : "figure.stand")
-                            .font(.system(size: 26, weight: .semibold))
-                            .foregroundStyle(axGranted ? .green : brandBlue)
+                            .fill(p.chipBg)
+                            .overlay(
+                                Circle()
+                                    .strokeBorder(p.borderHairline, lineWidth: 0.9)
+                            )
+                            .frame(width: 58, height: 58)
+                        HugeIconView(icon: axGranted ? .checkmarkCircle02 : .shieldCheck, size: 25)
+                            .foregroundStyle(axGranted ? p.okInk : p.inkPrimary)
                     }
 
                     Text("隐私与安全性 → 辅助功能")
-                        .font(.system(size: 14, weight: .semibold))
+                        .font(.system(size: 13.5, weight: .semibold))
+                        .foregroundStyle(p.inkPrimary)
 
                     // Draggable iType.app card: user can drag directly into System Settings Accessibility list or '+' picker
                     HStack(spacing: 12) {
@@ -515,25 +627,35 @@ private struct OnboardingWizardView: View {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("iType.app")
                                 .font(.system(size: 13.5, weight: .semibold))
-                            Text(axGranted ? "已授权" : "按住拖动到系统设置列表")
-                                .font(.system(size: 11))
-                                .foregroundStyle(axGranted ? .green : .secondary)
+                                .foregroundStyle(p.inkPrimary)
+                            HStack(spacing: 5) {
+                                if axGranted {
+                                    Circle()
+                                        .fill(p.okInk)
+                                        .frame(width: 5.5, height: 5.5)
+                                }
+                                Text(axGranted ? "已授权" : "按住拖动到系统设置列表")
+                                    .font(.system(size: 11))
+                                    .foregroundStyle(p.inkMuted)
+                            }
                         }
                         Spacer()
-                        Image(systemName: axGranted ? "checkmark.circle.fill" : "hand.draw")
-                            .font(.system(size: 17))
-                            .foregroundStyle(axGranted ? .green : brandBlue)
+                        HugeIconView(icon: axGranted ? .checkmarkCircle02 : .squareArrowUpRight, size: 15)
+                            .foregroundStyle(axGranted ? p.okInk : p.inkSecondary)
                     }
                     .padding(.horizontal, 14)
                     .padding(.vertical, 10)
                     .frame(width: 260)
                     .background(
-                        RoundedRectangle(cornerRadius: 10)
-                            .fill(Color(nsColor: .controlBackgroundColor))
+                        RoundedRectangle(cornerRadius: 10, style: .continuous)
+                            .fill(p.chipBg)
                     )
                     .overlay(
-                        RoundedRectangle(cornerRadius: 10)
-                            .stroke(axGranted ? Color.green.opacity(0.35) : brandBlue.opacity(0.45), style: StrokeStyle(lineWidth: 1, dash: axGranted ? [] : [4, 3]))
+                        RoundedRectangle(cornerRadius: 10, style: .continuous)
+                            .stroke(
+                                axGranted ? p.borderSelected : p.borderStrong,
+                                style: StrokeStyle(lineWidth: 1, dash: axGranted ? [] : [4, 3])
+                            )
                     )
                     .onDrag {
                         NSItemProvider(object: ITypeIPC.parentIMEBundleURL as NSURL)
@@ -543,41 +665,52 @@ private struct OnboardingWizardView: View {
                         Button {
                             NSWorkspace.shared.activateFileViewerSelecting([ITypeIPC.parentIMEBundleURL])
                         } label: {
-                            Label("在访达中显示 iType.app", systemImage: "folder")
-                                .font(.system(size: 12))
+                            HStack(spacing: 5) {
+                                HugeIconView(icon: .folder01, size: 13)
+                                Text("在访达中显示 iType.app")
+                            }
+                            .font(.system(size: 12, weight: .medium))
+                            .foregroundStyle(p.inkSecondary)
                         }
-                        .buttonStyle(.link)
+                        .buttonStyle(.plain)
                     }
                 }
                 .padding(22)
                 .background(
-                    RoundedRectangle(cornerRadius: 16, style: .continuous)
-                        .fill(Color(nsColor: .windowBackgroundColor))
-                        .shadow(color: .black.opacity(0.1), radius: 20, y: 8)
+                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        .fill(p.cardBg)
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                .strokeBorder(p.borderHairline, lineWidth: 0.9)
+                        )
+                        .shadow(color: p.cardShadow, radius: 14, y: 6)
                 )
             }
         }
     }
 
-    private func stepBadge(icon: String) -> some View {
+    private func stepBadge(icon: HugeIcon, p: OnboardingNeutralPalette) -> some View {
         ZStack {
-            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .fill(brandBlue.opacity(0.12))
-                .frame(width: 44, height: 44)
-            Image(systemName: icon)
-                .font(.system(size: 20, weight: .semibold))
-                .foregroundStyle(brandBlue)
+            RoundedRectangle(cornerRadius: 11, style: .continuous)
+                .fill(p.chipBg)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 11, style: .continuous)
+                        .strokeBorder(p.borderHairline, lineWidth: 0.9)
+                )
+                .frame(width: 42, height: 42)
+            HugeIconView(icon: icon, size: 20)
+                .foregroundStyle(p.inkPrimary)
         }
     }
 
-    private func primaryButton(title: String, action: @escaping () -> Void) -> some View {
+    private func primaryButton(title: String, p: OnboardingNeutralPalette, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(title)
-                .font(.system(size: 15, weight: .semibold))
-                .foregroundStyle(.white)
+                .font(.system(size: 14.5, weight: .semibold))
+                .foregroundStyle(p.activeInk)
                 .frame(maxWidth: .infinity)
-                .frame(height: 44)
-                .background(Capsule().fill(brandBlue))
+                .frame(height: 42)
+                .background(Capsule().fill(p.activeBg))
         }
         .buttonStyle(.plain)
     }
